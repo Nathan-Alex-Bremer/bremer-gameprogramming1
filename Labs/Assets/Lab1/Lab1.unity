@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 642425743}
   - component: {fileID: 642425745}
   - component: {fileID: 642425746}
+  - component: {fileID: 642425747}
   m_Layer: 0
   m_Name: Scavengers_SpriteSheet_0
   m_TagString: Untagged
@@ -215,7 +216,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 642425742}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a3c4e7a0b2077540b20fecc7305d78b, type: 3}
   m_Name: 
@@ -236,6 +237,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rotation_speed: 1
+--- !u!114 &642425747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642425742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0c53bb1293152e41855e0ec8e3eb4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
 --- !u!1 &908548857
 GameObject:
   m_ObjectHideFlags: 0
