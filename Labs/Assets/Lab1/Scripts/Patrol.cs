@@ -19,7 +19,7 @@ public class Patrol : MonoBehaviour
     {
         // Initializing value to location of target one
         Vector3 new_position = new Vector3(0.0f, 0.0f, 0.0f);
-        if (targets.Count != 0)
+        if (targets.Count > 0)
         {
             new_position = targets[0];
             transform.position = new_position;
