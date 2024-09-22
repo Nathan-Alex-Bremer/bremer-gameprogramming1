@@ -15,7 +15,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Dance",
+                    "name": "Jump",
                     "type": "Button",
                     "id": "ba818436-e0b1-4420-8bdd-e6aea9432121",
                     "expectedControlType": "Button",
@@ -98,7 +98,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Dance",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

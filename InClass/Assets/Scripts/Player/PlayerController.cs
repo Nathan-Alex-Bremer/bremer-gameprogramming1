@@ -13,13 +13,14 @@ public class PlayerController : MonoBehaviour
     // Where we'll store our movement input when it occurs
     private Vector2 movementInput;
 
+    [Header("Component / Object References")] // Useful for organization - optional
+    [SerializeField] private CharacterMovement characterMovement; // Set in the editor
+
     private void Awake()
     {
         // This is the object that listens for inputs, at the hardware level
         playerInputActions = new PlayerInputActions();
 
-        // Actually perform our event subscriptions
-        SubscribeInputActions();
     }
 
     private void OnEnable()
@@ -49,7 +50,9 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Move.started += MoveAction;
         playerInputActions.Player.Move.performed += MoveAction;
         playerInputActions.Player.Move.canceled += MoveAction;
-        playerInputActions.Player.Dance.performed += DanceActionPerformed;
+
+        playerInputActions.Player.Jump.performed += JumpActionPerformed;
+        playerInputActions.Player.Jump.canceled += JumpActionCanceled;
 
     }
 
@@ -61,7 +64,9 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Move.started -= MoveAction;
         playerInputActions.Player.Move.performed -= MoveAction;
         playerInputActions.Player.Move.canceled -= MoveAction;
-        playerInputActions.Player.Dance.performed -= DanceActionPerformed;
+
+        playerInputActions.Player.Jump.performed -= JumpActionPerformed;
+        playerInputActions.Player.Jump.canceled -= JumpActionCanceled;
 
     }
 
@@ -71,10 +76,25 @@ public class PlayerController : MonoBehaviour
         // Reading in the Vector2 value of our player input
         movementInput = context.ReadValue<Vector2>();
         Debug.Log($"The player is trying to move: {movementInput}");
+
+        // Pass movement input to CharacterMovement component
+        characterMovement.SetMovementInput(movementInput);
     }
 
-    private void DanceActionPerformed(InputAction.CallbackContext context)
+    private void JumpActionPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("The player is trying to dance!");
+        Debug.Log("The player is trying to jump!");
+
+        // Tell the CharacterMovement component to jump
+        characterMovement.Jump();
     }
+
+    private void JumpActionCanceled(InputAction.CallbackContext context)
+    {
+        Debug.Log("The player is trying to stop jumping!");
+
+        // Tell the CharacterMovement component to stop ascending
+        characterMovement.CancelJump();
+    }
+
 }
