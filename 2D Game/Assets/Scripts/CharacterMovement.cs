@@ -16,10 +16,12 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private float accelerationRate = 9f;
     [SerializeField] private float decelerationRate = 9f;
     [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float wallJumpForce = 10f;
     [SerializeField] private float maxVerticalSpeed = 20f;
 
     private bool isGrounded = false;
 
+    private bool facingRight = true;
     private bool isOnWall = false;
     private bool hasWallJumped = false;
 
@@ -65,10 +67,12 @@ public class CharacterMovement : MonoBehaviour
         if (movementInput.x > 0f)
         {
             spriteRenderer.flipX = false;
+            facingRight = true;
         }
         else if (movementInput.x < 0f)
         {
             spriteRenderer.flipX = true;
+            facingRight = false;
         }
 
         animator.SetBool("IsMoving", (movementInput.x != 0f));
@@ -86,26 +90,30 @@ public class CharacterMovement : MonoBehaviour
 
     public void Jump()
     {
-        if (isGrounded || (isOnWall && !hasWallJumped))
+        if (isGrounded)
         {
             rigidbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 
             animator.SetTrigger("Jump");
-
-            // If the player is wall-jumping, set the variable hasWallJumped so they can't do it again
-            if (!isGrounded && isOnWall)
-            {
-                hasWallJumped = true;
-            }
 
         }
     }
 
     public void WallJump()
     {
-        if (isGrounded || (isOnWall && !hasWallJumped))
+        if (!isGrounded && isOnWall && !hasWallJumped)
         {
-            rigidbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            Vector2 wallJumpVector;
+
+            if (facingRight)
+            {
+                wallJumpVector = new Vector2((wallJumpForce * -1), jumpForce);
+            }
+            else
+            {
+                wallJumpVector = new Vector2(wallJumpForce, jumpForce);
+            }
+            rigidbody.AddForce(wallJumpVector, ForceMode2D.Impulse);
 
             animator.SetTrigger("Jump");
 
@@ -185,10 +193,20 @@ public class CharacterMovement : MonoBehaviour
 
     public void CheckIsOnWall()
     {
-        RaycastHit2D boxCastHitLeft = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.left, 0.1f, wallLayerMask);
-        RaycastHit2D boxCastHitRight = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.right, 0.1f, wallLayerMask);
+        RaycastHit2D boxCastHit;
 
-        isOnWall = (boxCastHitLeft.collider != null) || (boxCastHitRight.collider != null);
+        if (facingRight)
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.right, 0.1f, wallLayerMask);
+        }
+        else
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.left, 0.1f, wallLayerMask);
+        }
+        
+        
+
+        isOnWall = (boxCastHit.collider != null);
 
 
         animator.SetBool("IsOnWall", isOnWall);

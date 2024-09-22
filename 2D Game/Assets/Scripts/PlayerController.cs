@@ -68,6 +68,7 @@ public class PlayerController : MonoBehaviour
 
     private void JumpActionPerformed(InputAction.CallbackContext context) {
         characterMovement.Jump();
+        characterMovement.WallJump();
     }
 
     private void JumpActionCanceled(InputAction.CallbackContext context) {
