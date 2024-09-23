@@ -194,5 +194,10 @@ public class CharacterMovement : MonoBehaviour
 
     #endregion
 
+    public void Damage(int damageAmount)
+    {
+        Debug.Log($"The character took {damageAmount} damage!");
+    }
+
     #endregion
 }
