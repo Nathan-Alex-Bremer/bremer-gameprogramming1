@@ -182,7 +182,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &6770428
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5389,7 +5389,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &547325093
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5629,7 +5629,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &1113610016
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5772,7 +5772,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &1163208095
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6150,7 +6150,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &1381249987
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -31264,7 +31264,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &1686052600
 BoxCollider2D:
   m_ObjectHideFlags: 0
