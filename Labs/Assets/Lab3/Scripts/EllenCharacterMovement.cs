@@ -77,7 +77,7 @@ public class EllenCharacterMovement : MonoBehaviour
 
         animator.SetBool("IsMoving", (movementInput.x != 0f));
         animator.SetFloat("Speed", Mathf.Abs(rigidbody.velocity.x));
-        animator.SetBool("IsFalling", (rigidbody.velocity.y < 0f));
+        animator.SetBool("IsFalling", (rigidbody.velocity.y < -0.01f && !animator.GetBool("IsGrounded")));
 
     }
 

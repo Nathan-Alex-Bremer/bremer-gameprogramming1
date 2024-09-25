@@ -254,7 +254,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &219807762
 BoxCollider2D:
@@ -353,6 +353,9 @@ MonoBehaviour:
   jumpForce: 18
   maxVerticalSpeed: 20
   environmentLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  wallLayerMask:
     serializedVersion: 2
     m_Bits: 64
 --- !u!1 &519420028
@@ -749,7 +752,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &657677073
 BoxCollider2D:
   m_ObjectHideFlags: 0
