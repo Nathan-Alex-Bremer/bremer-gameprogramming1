@@ -77,7 +77,7 @@ public class EllenCharacterMovement : MonoBehaviour
 
         animator.SetBool("IsMoving", (movementInput.x != 0f));
         animator.SetFloat("Speed", Mathf.Abs(rigidbody.velocity.x));
-        animator.SetBool("IsFalling", (rigidbody.velocity.y < 0f));
+        animator.SetBool("IsFalling", (rigidbody.velocity.y < -0.01f && !animator.GetBool("IsGrounded")));
 
     }
 
@@ -181,8 +181,8 @@ public class EllenCharacterMovement : MonoBehaviour
     public void CheckIsOnWall()
     {
 
-        RaycastHit2D boxCastHitLeft = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.left, 0.1f, environmentLayerMask);
-        RaycastHit2D boxCastHitRight = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.right, 0.1f, environmentLayerMask);
+        RaycastHit2D boxCastHitLeft = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.left, 0.1f, wallLayerMask);
+        RaycastHit2D boxCastHitRight = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.right, 0.1f, wallLayerMask);
 
         isOnWall = (boxCastHitLeft.collider != null) || (boxCastHitRight.collider != null);
 
