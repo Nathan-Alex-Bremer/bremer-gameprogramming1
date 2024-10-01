@@ -7,13 +7,20 @@ public class PatrolOverTime : MonoBehaviour
     #region Variables
     [SerializeField] private List<Vector2> targets = new List<Vector2>();
     [SerializeField] private float accelSpeed = 1.0f;
+    [SerializeField] private bool reverseOrder = false;
     private Vector3 currentTarget = new Vector3(0.0f, 0.0f, 0.0f);
     private int targetNum = 0;
+
+    private SpriteRenderer spriteRenderer;
 
     private IEnumerator patrolCoroutine;
     [SerializeField] private float pointWaitDelay = 1.0f;
     #endregion
 
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
     private void Start()
     {
         Vector2 new_position = new Vector2(0.0f, 0.0f); // Somehow this works fine
@@ -27,8 +34,17 @@ public class PatrolOverTime : MonoBehaviour
 
         if (targets.Count > 1)
         {
-            currentTarget = targets[1];
-            targetNum = 1;
+            if (reverseOrder)
+            {
+                currentTarget = targets[targets.Count - 1];
+                targetNum = targets.Count - 1;
+            }
+            else
+            {
+                currentTarget = targets[1];
+                targetNum = 1;
+            }
+            
         }
 
         Debug.Log("The initial position is: " + transform.position);
@@ -48,20 +64,47 @@ public class PatrolOverTime : MonoBehaviour
             {
                 Vector3 newPosition = Vector3.MoveTowards(transform.position, currentTarget, accelSpeed * Time.deltaTime);
 
+                // Flipping sprite if necessary
+                if (newPosition.x < transform.position.x && spriteRenderer.flipX == false)
+                {
+                    spriteRenderer.flipX = true;
+                }
+                else if (newPosition.x > transform.position.x && spriteRenderer.flipX == true)
+                {
+                    spriteRenderer.flipX = false;
+                }
+
                 transform.position = newPosition;
 
                 if (newPosition == currentTarget)
                 {
-                    if (targetNum == targets.Count - 1)
+                    if (reverseOrder)
                     {
-                        currentTarget = targets[0];
-                        targetNum = 0;
+                        if (targetNum == 0)
+                        {
+                            currentTarget = targets[targets.Count - 1];
+                            targetNum = targets.Count - 1;
+                        }
+                        else
+                        {
+                            targetNum -= 1;
+                            currentTarget = targets[targetNum];
+                        }
                     }
                     else
                     {
-                        targetNum += 1;
-                        currentTarget = targets[targetNum];
+                        if (targetNum == targets.Count - 1)
+                        {
+                            currentTarget = targets[0];
+                            targetNum = 0;
+                        }
+                        else
+                        {
+                            targetNum += 1;
+                            currentTarget = targets[targetNum];
+                        }
                     }
+                    
                     yield return new WaitForSeconds(pointWaitDelay);
 
                 }
