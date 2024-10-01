@@ -197,6 +197,9 @@ public class CharacterMovement : MonoBehaviour
     public void Damage(int damageAmount)
     {
         Debug.Log($"The character took {damageAmount} damage!");
+
+        // Notify the GameManager that the player lost!
+        GameManager.Instance.PlayerLost();
     }
 
     #endregion

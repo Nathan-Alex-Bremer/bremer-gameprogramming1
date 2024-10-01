@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+
+    #region Variables
+
+    #region Singleton Variables
     // Static (global) reference to the single extant instance of the object
     // Belongs to the class rather than any instance of our class
     private static GameManager _instance;
@@ -17,6 +21,11 @@ public class GameManager : MonoBehaviour
     {
         get { return _instance; }
     }
+    #endregion
+
+    private GameState gameState;
+
+    #endregion
 
 
     private void Awake()
@@ -35,5 +44,80 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
         #endregion
+
+        
     }
+
+    private void Start()
+    {
+        // Cache variable to reduce the amount of time spent referencing it over and over
+        // We do this in Start rather than Awake because Start always runs after Awake, so we're certain the reference will exist by the time we do this
+        // (because the instance is initilized in Awake)
+        gameState = GameState.Instance;
+
+        // Start is called when the game starts
+        // We'll have a GameManager object in each of our levels
+        // So when we start a level, resume the game
+        ResumeGame();
+    }
+
+    public void PauseGame()
+    {
+        // Update the game's status in our GameState
+        // Could check for null here, but if it's null then we have bigger problems
+        bool didPause = gameState.UpdateGameStatus(GameStatus.Paused);
+
+        // If we paused the game
+        if (didPause)
+        {
+            // Set TimeScale to 0
+            // This means that anything time-based in our game (including physics, animation, Update(), etc) is paused
+            Time.timeScale = 0f; 
+        }
+
+    }
+
+    public void ResumeGame()
+    {
+        // Update the game's status in our GameState
+        bool didResume = gameState.UpdateGameStatus(GameStatus.Playing);
+
+        // If we resumed the game
+        if (didResume)
+        {
+            // Set TimeScale to 1
+            // This cases all time-based parts of our game will run at 100% normal speed again
+            Time.timeScale = 1f;
+        }
+
+    }
+
+    // If the game is paused resume it, otherwise pause it
+    public void TogglePause()
+    {
+        if (gameState.IsPaused)
+        {
+            ResumeGame();
+        }
+        else
+        {
+            PauseGame();
+        }
+    }
+
+    public void PlayerWon()
+    {
+        // Update the game's status in the GameState
+        gameState.UpdateGameStatus(GameStatus.PlayerWon);
+        Debug.Log("Player won!");
+    }
+
+    public void PlayerLost()
+    {
+        // Update the game's status in the GameState
+        gameState.UpdateGameStatus(GameStatus.PlayerLost);
+        Debug.Log("Player lost!");
+    }
+
+
 }

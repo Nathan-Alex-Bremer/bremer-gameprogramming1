@@ -1,0 +1,3 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="HUD-Star" style="height: 64px; width: 64px; background-image: url(&quot;project://database/Assets/Art/Sprites/UI/star.png?fileID=21300000&amp;guid=bee1f7b7d40c44643983230818cc9a1e&amp;type=3#star&quot;);" />
+</ui:UXML>
