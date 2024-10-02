@@ -91,6 +91,7 @@ public class GameState : MonoBehaviour
 
             case GameStatus.PlayerLost:
                 onPlayerLost.Invoke();
+                PlayerLoseLife(); // TODO: Maybe this belongs somewhere else
                 break;
 
             default:

@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +18,11 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
+    private GameState gameState;
+
     #endregion
+
+    #region Unity Functions
 
     private void Awake()
     {
@@ -35,4 +40,63 @@ public class GameManager : MonoBehaviour
 
         #endregion
     }
+
+    private void Start()
+    {
+        gameState = GameState.Instance;
+
+        ResumeGame();
+
+    }
+
+    #endregion
+
+    #region Custom Functions
+
+    public void PauseGame()
+    {
+        bool didPause = gameState.UpdateGameStatus(GameStatus.Paused);
+
+        if (didPause)
+        {
+            Time.timeScale = 0f;
+        }
+    }
+
+    public void ResumeGame()
+    {
+        bool didResume = gameState.UpdateGameStatus(GameStatus.Playing);
+
+        if (didResume)
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
+    public void TogglePause()
+    {
+        if (gameState.IsPaused)
+        {
+            ResumeGame();
+        } 
+        else
+        {
+            PauseGame();
+        }
+    }
+
+    public void PlayerWon()
+    {
+        gameState.UpdateGameStatus(GameStatus.PlayerWon);
+        Debug.Log("Player won!");
+    }
+
+    public void PlayerLost()
+    {
+        gameState.UpdateGameStatus(GameStatus.PlayerLost);
+        Debug.Log("Player lost!");
+    }
+
+    #endregion
+
 }
