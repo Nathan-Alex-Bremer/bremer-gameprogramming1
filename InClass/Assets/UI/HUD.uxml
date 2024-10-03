@@ -1,9 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="HUD-Star" src="project://database/Assets/UI/HUD-Star.uxml?fileID=9197481963319205126&amp;guid=6b30771d61c3304439f6b278aa45790e&amp;type=3#HUD-Star" />
     <ui:VisualElement style="height: 64px; flex-direction: row;">
         <ui:Label tabindex="-1" text="Area: Default" parse-escape-sequences="true" display-tooltip-when-elided="true" name="area-name" style="flex-grow: 1; font-size: 32px;" />
-        <ui:VisualElement name="star-container" style="flex-grow: 1; flex-direction: row-reverse; align-items: center;">
-            <ui:Instance template="HUD-Star" name="HUD-Star" />
-        </ui:VisualElement>
+        <ui:VisualElement name="star-container" style="flex-grow: 1; flex-direction: row-reverse; align-items: center;" />
     </ui:VisualElement>
 </ui:UXML>

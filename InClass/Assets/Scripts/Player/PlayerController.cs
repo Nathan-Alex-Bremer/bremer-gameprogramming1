@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.InputSystem; // We need this to use the Input System package in our script!
 
@@ -23,13 +25,27 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+        // Create GameState callback listeners
+        GameState.Instance.OnGamePaused.AddListener(OnGamePausedReceived);
+        GameState.Instance.OnGameResumed.AddListener(OnGameResumedReceived);
+    }
+
+    private void OnDestroy()
+    {
+        // Remove GameState callback listeners
+        GameState.Instance.OnGamePaused.RemoveListener(OnGamePausedReceived);
+        GameState.Instance.OnGameResumed.RemoveListener(OnGameResumedReceived);
+    }
+
     private void OnEnable()
     {
         // When the object is activated, subscribe our inputs
         SubscribeInputActions();
 
         // Start listening to inputs
-        playerInputActions.Player.Enable();
+        SwitchActionMap("Player"); // Enables the player action map only
     }
 
     private void OnDisable()
@@ -39,7 +55,7 @@ public class PlayerController : MonoBehaviour
         UnsubscribeInputActions();
 
         // Stop listening to inputs
-        playerInputActions.Player.Disable();
+        SwitchActionMap(); // Disables all action maps
     }
 
     private void SubscribeInputActions()
@@ -53,6 +69,9 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Jump.performed += JumpActionPerformed;
         playerInputActions.Player.Jump.canceled += JumpActionCanceled;
+
+        playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
+        playerInputActions.UI.TogglePause.performed += TogglePauseActionPerformed;
 
     }
 
@@ -68,6 +87,46 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Jump.performed -= JumpActionPerformed;
         playerInputActions.Player.Jump.canceled -= JumpActionCanceled;
 
+        playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
+        playerInputActions.UI.TogglePause.performed -= TogglePauseActionPerformed;
+
+    }
+
+    // Helper function to switch to a single action map in our PlayerInputActions
+    private void SwitchActionMap(string mapName = "")
+    {
+        // Disable all action maps
+        playerInputActions.Player.Disable();
+        playerInputActions.UI.Disable();
+
+        // Enable only the action map we want
+        switch(mapName)
+        {
+            case "Player":
+                // Enable the corresponding action map
+                playerInputActions.Player.Enable();
+
+                // Hide and lock the cursor
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
+                break;
+
+            case "UI":
+                // Enable the corresponding action map
+                playerInputActions.UI.Enable();
+
+                // Show and unlock the cursor
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+                break;
+
+            default:
+
+                // Show and unlock the cursor
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+                break;
+        }
     }
 
     // The functions that actually get called
@@ -95,6 +154,22 @@ public class PlayerController : MonoBehaviour
 
         // Tell the CharacterMovement component to stop ascending
         characterMovement.CancelJump();
+    }
+
+    private void TogglePauseActionPerformed(InputAction.CallbackContext context)
+    {
+        Debug.Log("The player is trying to pause/unpause!");
+        GameManager.Instance.TogglePause();
+    }
+
+    private void OnGamePausedReceived()
+    {
+        SwitchActionMap("UI");
+    }
+
+    private void OnGameResumedReceived()
+    {
+        SwitchActionMap("Player");
     }
 
 }
