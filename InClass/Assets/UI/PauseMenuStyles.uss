@@ -1,0 +1,30 @@
+.pausemenu-button {
+    width: 400px;
+    height: 100px;
+    font-size: 32px;
+    background-color: rgb(168, 208, 243);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    transition-property: all, background-color, scale;
+    transition-duration: 0s, 0.25s, 0.25s;
+    transition-timing-function: ease, ease, ease;
+    transition-delay: 0s, 0s, 0s;
+}
+
+.pausemenu-button:hover {
+    width: 400px;
+    height: 100px;
+    font-size: 32px;
+    background-color: rgb(217, 232, 244);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    scale: 1.1 1;
+    transition-property: all, background-color, scale;
+    transition-duration: 0s, 0.25s, 0.25s;
+    transition-timing-function: ease, ease, ease;
+    transition-delay: 0s, 0s, 0s;
+}
