@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     #endregion
 
     private GameState gameState;
+    [SerializeField] private GameObject player;
+    private Rigidbody2D playerRigidbody;
 
     #endregion
 
@@ -44,8 +47,11 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         gameState = GameState.Instance;
+        playerRigidbody = player.GetComponent<Rigidbody2D>();
 
+        Debug.Log("Starting game - game resumed!");
         ResumeGame();
+        GameState.Instance.PlayerRestoreLives(); // Give player three lives
 
     }
 
@@ -65,6 +71,7 @@ public class GameManager : MonoBehaviour
 
     public void ResumeGame()
     {
+        Debug.Log("Running ResumeGame!");
         bool didResume = gameState.UpdateGameStatus(GameStatus.Playing);
 
         if (didResume)
@@ -79,7 +86,7 @@ public class GameManager : MonoBehaviour
         {
             ResumeGame();
         } 
-        else
+        else if (GameState.Instance.currentGameStatus == GameStatus.Playing) // TODO: Make this less ugly, but this should hopefully prevent pausing in win/loss state
         {
             PauseGame();
         }
@@ -95,6 +102,36 @@ public class GameManager : MonoBehaviour
     {
         gameState.UpdateGameStatus(GameStatus.PlayerLost);
         Debug.Log("Player lost!");
+    }
+
+    public void PlayerLoseLife()
+    {
+        // PlayerDead was my attempt to prevent the function from running twice at once,
+        // didn't work because the function evidently runs to completion before running again
+        if (gameState.GetPlayerDead() == false)
+        {
+            gameState.SetPlayerDead(true);
+            GameState.Instance.PlayerLoseLife();
+
+            // Sending player back to their last checkpoint
+            Vector2 lastCheckpoint = CheckpointManager.Instance.getCurrentCheckpoint();
+            Debug.Log("Player lost life, moving back to previous checkpoint!");
+            // playerRigidbody.MovePosition(lastCheckpoint); // TODO: Does this work
+            player.transform.position = lastCheckpoint;
+            gameState.SetPlayerDead(false);
+        }
+
+    }
+
+    // Calls GameState's UpdateCheckpoint
+    public void UpdateCheckpoint(Vector2 newCheckpoint)
+    {
+        CheckpointManager.Instance.UpdateCheckpoint(newCheckpoint);
+    }
+
+    public void RestartLevel()
+    {
+        gameState.RestartLevel();
     }
 
     #endregion

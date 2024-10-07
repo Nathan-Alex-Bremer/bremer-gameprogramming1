@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainMenuStyles.uss?fileID=7433441132597879392&amp;guid=c9f08881f82e7b8469add568090db2fe&amp;type=3#MainMenuStyles" />
+    <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/UI/MMBackground.png?fileID=2800000&amp;guid=f4aaf9a19df9c2540a361863de75b559&amp;type=3#MMBackground&quot;);">
+        <ui:VisualElement name="background" style="flex-grow: 1; justify-content: center; align-items: center;">
+            <ui:VisualElement name="logo" style="background-image: url(&quot;project://database/Assets/Sprites/UI/MMLogo.png?fileID=2800000&amp;guid=07be39f330069f04dabad06de6421d44&amp;type=3#MMLogo&quot;); -unity-background-scale-mode: stretch-to-fill; width: 1500px; height: 225px;" />
+            <ui:VisualElement style="width: auto; height: 200px;" />
+            <ui:Button text="Begin Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="play-button" class="main-menu-button" />
+            <ui:Button text="Credits" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-button" class="main-menu-button" />
+            <ui:Button text="Quit Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="quit-button" class="main-menu-button" />
+            <ui:VisualElement name="credits-container" style="align-self: center; width: 800px; height: 100px; align-items: center; justify-content: center;">
+                <ui:Label tabindex="-1" text="Game by Nathan Bremer. All assets belong to whoever Ryan got them from." parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-text" style="font-size: 24px; align-self: center; -unity-text-align: upper-center;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

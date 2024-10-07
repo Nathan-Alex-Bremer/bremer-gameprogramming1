@@ -21,6 +21,7 @@ public class GameState : MonoBehaviour
 
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string creditsSceneName = "Credits";
+    private string currentSceneName = string.Empty;
 
     public GameStatus currentGameStatus {  get; private set; }
 
@@ -29,9 +30,13 @@ public class GameState : MonoBehaviour
     public UnityEvent onPlayerWon;
     public UnityEvent onPlayerLost;
 
+    public UnityEvent onPlayerLostLife;
+    public UnityEvent onPlayerRestoreLives;
+
     #region Player Data
 
     private int playerLives = 3;
+    private bool playerDead = false;
 
     #endregion
 
@@ -91,7 +96,6 @@ public class GameState : MonoBehaviour
 
             case GameStatus.PlayerLost:
                 onPlayerLost.Invoke();
-                PlayerLoseLife(); // TODO: Maybe this belongs somewhere else
                 break;
 
             default:
@@ -111,6 +115,28 @@ public class GameState : MonoBehaviour
         onGamePaused.RemoveAllListeners();
         onPlayerWon.RemoveAllListeners();
         onPlayerLost.RemoveAllListeners();
+        onPlayerLostLife.RemoveAllListeners();
+        onPlayerRestoreLives.RemoveAllListeners();
+
+        PlayerRestoreLives();
+    }
+
+    // Goes here so the reset can be taken care of all at once
+    public void RestartLevel()
+    {
+        // Reload the scene
+        Debug.Log("Reloading scene!");
+        SceneManager.LoadScene(currentSceneName);
+        // Restore lives
+        Debug.Log("Restoring lives!");
+        PlayerRestoreLives();
+
+        // Resume the game
+        // TODO: Does this make sense
+        Debug.Log("Resuming game!");
+        GameManager.Instance.ResumeGame();
+
+        
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -120,13 +146,52 @@ public class GameState : MonoBehaviour
             ResetGameState();
         }
 
+        // Updating the name of the current scene
+        currentSceneName = scene.name;
+
     }
 
     public void PlayerLoseLife()
     {
+        Debug.Log("GameState PlayerLoseLife");
         playerLives -= 1;
+        onPlayerLostLife.Invoke();
+        Debug.Log("Lives remaining: " + playerLives);
         // TODO: Reset player position
         // TODO: Do something if the player runs out of lives
+
+        if (playerLives == 0)
+        {
+            GameManager.Instance.PlayerLost();
+        }
+    }
+
+    public void PlayerRestoreLives()
+    {
+        Debug.Log("Restoring lives!");
+        playerLives = 3;
+        onPlayerRestoreLives.Invoke();
+    }
+
+    // Getter to allow the Lose Screen to reset the player's scene properly
+    public string GetCurrentSceneName()
+    {
+        return currentSceneName;
+    }
+
+    public void SetPlayerDead(bool dead)
+    {
+        playerDead = dead;
+    }
+
+    public bool GetPlayerDead()
+    {
+        return playerDead;
+    }
+
+    public int GetPlayerLives()
+    {
+        return playerLives;
     }
 
     #endregion

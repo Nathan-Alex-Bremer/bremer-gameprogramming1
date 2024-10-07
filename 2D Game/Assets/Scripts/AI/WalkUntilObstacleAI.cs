@@ -1,0 +1,113 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WalkUntilObstacleAI : MonoBehaviour
+{
+    [SerializeField] private float accelSpeed = 1.0f;
+    [SerializeField] private float walkDuration = 5.0f;
+    [SerializeField] private float waitTime = 1.0f;
+
+    [SerializeField] private LayerMask wallLayerMask;
+    [SerializeField] private LayerMask environmentLayerMask;
+
+    private Vector2 direction = Vector2.right;
+
+    private SpriteRenderer spriteRenderer;
+    private Rigidbody2D rb;
+    private BoxCollider2D boxCollider;
+
+    private IEnumerator walkUntilObstacleCoroutine;
+
+    #region Functions
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+        boxCollider = GetComponent<BoxCollider2D>();
+
+    }
+
+    private void Start()
+    {
+        walkUntilObstacleCoroutine = WalkUntilObstacle();
+        StartCoroutine(walkUntilObstacleCoroutine);
+    }
+
+    private IEnumerator WalkUntilObstacle()
+    {
+        while (true)
+        {
+
+
+            // Picking a new position a bit ahead of the current position
+            // TODO: Looks messy, could be made less messy
+            Vector2 newPosition = new Vector2(transform.position.x + (direction.x * accelSpeed * Time.deltaTime), transform.position.y + (direction.y * accelSpeed * Time.deltaTime));
+
+            // Flipping sprite if necessary
+            if (newPosition.x < transform.position.x && spriteRenderer.flipX == false)
+            {
+                spriteRenderer.flipX = true;
+            }
+            else if (newPosition.x > transform.position.x && spriteRenderer.flipX == true)
+            {
+                spriteRenderer.flipX = false;
+            }
+
+            // Updating position
+            rb.MovePosition(newPosition);
+
+            // If the player is about to move into a wall or off a ledge
+            if (CheckIsOnWall() || !CheckIsOnLedge())
+            {
+                // Reverse the movement direction
+                // TODO: Could do this more cleanly I think
+                Vector2 newDirection = new Vector2((direction.x * -1), (direction.y * -1));
+            }
+
+            yield return null;
+
+        }
+    }
+
+    public bool CheckIsOnWall()
+    {
+        RaycastHit2D boxCastHit;
+
+        if (direction == Vector2.right)
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, Vector2.right, 0.1f, wallLayerMask);
+        }
+        else
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, Vector2.left, 0.1f, wallLayerMask);
+        }
+
+
+        // Return true if a wall is found, false if not
+        return (boxCastHit.collider != null);
+
+    }
+
+    public bool CheckIsOnLedge()
+    {
+        RaycastHit2D boxCastHit;
+
+        if (direction == Vector2.right)
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, new Vector2(1f, -1f), 0.1f, environmentLayerMask);
+        }
+        else
+        {
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, new Vector2(-1f, -1f), 0.1f, environmentLayerMask);
+        }
+
+
+        // Return true if a wall is found, false if not
+        return (boxCastHit.collider != null);
+
+    }
+
+    #endregion
+}
