@@ -28,12 +28,16 @@ public class PlayerController : MonoBehaviour
     {
         GameState.Instance.onGamePaused.AddListener(OnGamePausedReceived);
         GameState.Instance.onGameResumed.AddListener(OnGameResumedReceived);
+        GameState.Instance.onPlayerWon.AddListener(OnPlayerWonReceived);
+        GameState.Instance.onPlayerLost.AddListener(OnPlayerLostReceived);
     }
 
     private void OnDestroyed()
     {
         GameState.Instance.onGamePaused.RemoveListener(OnGamePausedReceived);
         GameState.Instance.onGameResumed.RemoveListener(OnGameResumedReceived);
+        GameState.Instance.onPlayerWon.RemoveListener(OnPlayerWonReceived);
+        GameState.Instance.onPlayerLost.RemoveListener(OnPlayerLostReceived);
     }
 
     private void OnEnable()
@@ -136,6 +140,16 @@ public class PlayerController : MonoBehaviour
     private void OnGameResumedReceived()
     {
         SwitchActionMap("Player");
+    }
+
+    private void OnPlayerWonReceived()
+    {
+        SwitchActionMap("");
+    }
+
+    private void OnPlayerLostReceived()
+    {
+        SwitchActionMap("");
     }
 
     #endregion

@@ -69,6 +69,7 @@ public class PatrolAI : MonoBehaviour
                 // Reverse the movement direction
                 // TODO: Could do this more cleanly I think
                 Vector2 newDirection = new Vector2((direction.x * -1), (direction.y * -1));
+                direction = newDirection;
 
                 walkTimeLeft = walkDuration;
 

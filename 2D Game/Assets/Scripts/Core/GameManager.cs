@@ -110,7 +110,6 @@ public class GameManager : MonoBehaviour
         // didn't work because the function evidently runs to completion before running again
         if (gameState.GetPlayerDead() == false)
         {
-            gameState.SetPlayerDead(true);
             GameState.Instance.PlayerLoseLife();
 
             // Sending player back to their last checkpoint
@@ -118,7 +117,6 @@ public class GameManager : MonoBehaviour
             Debug.Log("Player lost life, moving back to previous checkpoint!");
             // playerRigidbody.MovePosition(lastCheckpoint); // TODO: Does this work
             player.transform.position = lastCheckpoint;
-            gameState.SetPlayerDead(false);
         }
 
     }

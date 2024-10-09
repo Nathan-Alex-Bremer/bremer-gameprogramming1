@@ -37,6 +37,8 @@ public class GameState : MonoBehaviour
 
     private int playerLives = 3;
     private bool playerDead = false;
+    private float invincibilityTime = 1f;
+    private IEnumerator invincibilityCoroutine;
 
     #endregion
 
@@ -164,6 +166,11 @@ public class GameState : MonoBehaviour
         {
             GameManager.Instance.PlayerLost();
         }
+        else
+        {
+            invincibilityCoroutine = PostDeathInvincibility(invincibilityTime);
+            StartCoroutine(invincibilityCoroutine);
+        }
     }
 
     public void PlayerRestoreLives()
@@ -187,6 +194,22 @@ public class GameState : MonoBehaviour
     public bool GetPlayerDead()
     {
         return playerDead;
+    }
+
+    private IEnumerator PostDeathInvincibility(float invincibilityTime)
+    {
+        float invinTimeLeft = invincibilityTime;
+        // Marks player as dead, so they can't take damage
+        playerDead = true;
+
+        while (invinTimeLeft > 0)
+        {
+            // Count down time since taking damage until invincibility time reaches 0
+            invinTimeLeft -= Time.deltaTime;
+            yield return null;
+        }
+        // Marks player as alive, so they can take damage again
+        playerDead = false;
     }
 
     public int GetPlayerLives()
