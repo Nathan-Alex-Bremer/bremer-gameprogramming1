@@ -74,6 +74,9 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
         playerInputActions.UI.TogglePause.performed += TogglePauseActionPerformed;
+
+        playerInputActions.Player.Sprint.performed += SprintActionPerformed;
+        playerInputActions.Player.Sprint.canceled += SprintActionCanceled;
     }
 
     private void UnsubscribeInputActions()
@@ -89,6 +92,9 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
         playerInputActions.UI.TogglePause.performed -= TogglePauseActionPerformed;
+
+        playerInputActions.Player.Sprint.performed -= SprintActionPerformed;
+        playerInputActions.Player.Sprint.canceled -= SprintActionCanceled;
     }
 
     /// <summary>
@@ -162,6 +168,18 @@ public class PlayerController : MonoBehaviour
         Debug.Log("The player is trying to pause/unpause!");
 
         GameManager.Instance.TogglePause();
+    }
+
+    private void SprintActionPerformed(InputAction.CallbackContext context)
+    {
+        baseMovement.StartSprinting();
+        Debug.Log("The player is starting to sprint!");
+    }
+
+    private void SprintActionCanceled(InputAction.CallbackContext context)
+    {
+        baseMovement.StopSprinting();
+        Debug.Log("The player is no longer sprinting!");
     }
 
     #endregion
