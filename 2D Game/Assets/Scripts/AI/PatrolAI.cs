@@ -9,7 +9,7 @@ public class PatrolAI : MonoBehaviour
     [SerializeField] private float waitTime = 1.0f;
     [SerializeField] private LayerMask wallLayerMask;
 
-    private Vector2 direction = Vector2.right;
+    [SerializeField] private Vector2 direction = Vector2.right;
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
@@ -29,6 +29,9 @@ public class PatrolAI : MonoBehaviour
 
     private void Start()
     {
+        // Ensure that direction never has a length above 1
+        direction.Normalize();
+
         patrolCoroutine = Patrol(walkDuration, waitTime);
         StartCoroutine(patrolCoroutine);
     }

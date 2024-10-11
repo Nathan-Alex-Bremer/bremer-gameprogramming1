@@ -20,9 +20,24 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private float maxVerticalSpeed = 20f;
 
     private bool isGrounded = false;
+    private bool wasGroundedLastFrame = false;
+
+    // Controls jump buffering leniency
+    [SerializeField] private float jumpBufferTime = 0.25f;
+    [SerializeField] private float jumpCooldownTime = 0.25f;
+    private bool tryingToJump = false;
+
+    // Controls coyote time leniency
+    [SerializeField] private float coyoteTime = 0.25f;
+    private float coyoteTimeLeft;
+
+    // Controls walljump coyote time leniency
+    [SerializeField] private float wallCoyoteTime = 0.25f;
+    private float wallCoyoteTimeLeft;
 
     private bool facingRight = true;
     private bool isOnWall = false;
+    private bool wasOnWallLastFrame = false;
     private bool hasWallJumped = false;
 
     [Tooltip("The layer(s) that the game considers to be part of the environment for the purposes of ground detection")]
@@ -46,6 +61,12 @@ public class CharacterMovement : MonoBehaviour
         boxCollider2D = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+    }
+
+    private void Start()
+    {
+        coyoteTimeLeft = coyoteTime;
+        wallCoyoteTimeLeft = 0;
     }
 
     private void FixedUpdate()
@@ -78,6 +99,9 @@ public class CharacterMovement : MonoBehaviour
         animator.SetBool("IsMoving", (movementInput.x != 0f));
         animator.SetFloat("Speed", Mathf.Abs(rigidbody.velocity.x));
         animator.SetBool("IsFalling", (rigidbody.velocity.y < -0.01f));
+
+        JumpAction();
+        WallJumpAction();
     }
     #endregion
 
@@ -88,20 +112,84 @@ public class CharacterMovement : MonoBehaviour
         movementInput = moveInput;
     }
 
+    //public void Jump()
+    //{
+    //    if (isGrounded)
+    //    {
+    //        rigidbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+    //        animator.SetTrigger("Jump");
+
+    //    }
+    //}
+
     public void Jump()
     {
-        if (isGrounded)
-        {
-            rigidbody.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-
-            animator.SetTrigger("Jump");
-
-        }
+        tryingToJump = true;
+        StartCoroutine(JumpBufferCoroutine());
     }
 
-    public void WallJump()
+    private IEnumerator JumpBufferCoroutine()
     {
-        if (!isGrounded && isOnWall && !hasWallJumped)
+        yield return new WaitForSeconds(jumpBufferTime);
+        tryingToJump = false;
+
+    }
+
+    private void JumpAction()
+    {
+        
+        // If we've given a jump input recently and we're either grounded or in coyote time
+        if (tryingToJump && (isGrounded || coyoteTimeLeft > 0f))
+        {
+            float adjustedJumpForce = jumpForce - rigidbody.velocity.y;
+            rigidbody.AddForce(Vector3.up * adjustedJumpForce, ForceMode2D.Impulse);
+            animator.SetTrigger("Jump");
+
+            // Turn off jump buffer and coyote time, we've already jumped
+            tryingToJump = false;
+            coyoteTimeLeft = 0f;
+
+            // Put the player into a jump cooldown, mostly to prevent stupid coyote time stuff
+            // jumpCooldown = true;
+            // StartCoroutine(JumpCooldownCoroutine());
+
+        }
+        
+    }
+
+
+
+    //public void WallJump()
+    //{
+    //    if (!isGrounded && isOnWall && !hasWallJumped)
+    //    {
+    //        Vector2 wallJumpVector;
+
+    //        if (facingRight)
+    //        {
+    //            wallJumpVector = new Vector2((wallJumpForce * -1), jumpForce);
+    //        }
+    //        else
+    //        {
+    //            wallJumpVector = new Vector2(wallJumpForce, jumpForce);
+    //        }
+    //        rigidbody.AddForce(wallJumpVector, ForceMode2D.Impulse);
+
+    //        animator.SetTrigger("Jump");
+
+    //        // If the player is wall-jumping, set the variable hasWallJumped so they can't do it again
+    //        if (!isGrounded && isOnWall)
+    //        {
+    //            hasWallJumped = true;
+    //        }
+
+    //    }
+    //}
+
+    public void WallJumpAction()
+    {
+        if (tryingToJump && !isGrounded && (isOnWall || wallCoyoteTimeLeft > 0f) && !hasWallJumped)
         {
             Vector2 wallJumpVector;
 
@@ -117,14 +205,16 @@ public class CharacterMovement : MonoBehaviour
 
             animator.SetTrigger("Jump");
 
-            // If the player is wall-jumping, set the variable hasWallJumped so they can't do it again
-            if (!isGrounded && isOnWall)
-            {
-                hasWallJumped = true;
-            }
+            hasWallJumped = true;
+            wallCoyoteTimeLeft = 0f;
 
+            // jumpCooldown = true;
+            // StartCoroutine(JumpCooldownCoroutine());
         }
     }
+
+
+
 
     public void CancelJump()
     {
@@ -173,6 +263,10 @@ public class CharacterMovement : MonoBehaviour
 
     public void CheckIsGrounded()
     {
+        
+
+        wasGroundedLastFrame = isGrounded;
+
         RaycastHit2D boxCastHit = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.down, 0.1f, environmentLayerMask);
 
         isGrounded = (boxCastHit.collider != null);
@@ -182,6 +276,10 @@ public class CharacterMovement : MonoBehaviour
         // Setting things we need to reset on being grounded
         if (isGrounded)
         {
+            if (!wasGroundedLastFrame)
+            {
+                coyoteTimeLeft = coyoteTime;
+            }
             // Resetting the player's wall jump on landing
             if (hasWallJumped)
             {
@@ -189,10 +287,21 @@ public class CharacterMovement : MonoBehaviour
             }
 
         }
+        else
+        {
+            if (coyoteTimeLeft > 0f)
+            {
+                coyoteTimeLeft -= Time.deltaTime;
+            }
+        }
+        
     }
 
     public void CheckIsOnWall()
     {
+
+        wasOnWallLastFrame = isOnWall;
+
         RaycastHit2D boxCastHit;
 
         if (facingRight)
@@ -210,7 +319,25 @@ public class CharacterMovement : MonoBehaviour
 
 
         animator.SetBool("IsOnWall", isOnWall);
+
+        if (isOnWall)
+        {
+            // If the player just reached a wall and hasn't wall jumped yet, restore their wall coyote time
+            if (!wasOnWallLastFrame && !hasWallJumped)
+            {
+                wallCoyoteTimeLeft = wallCoyoteTime;
+            }
+        }
+
+        else
+        {
+            if (wallCoyoteTimeLeft > 0f)
+            {
+                wallCoyoteTimeLeft -= Time.deltaTime;
+            }
+        }
     }
+
 
     #endregion
 

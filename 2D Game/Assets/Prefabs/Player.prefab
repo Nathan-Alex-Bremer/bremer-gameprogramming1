@@ -213,6 +213,10 @@ MonoBehaviour:
   jumpForce: 18
   wallJumpForce: 10
   maxVerticalSpeed: 20
+  jumpBufferTime: 0.15
+  jumpCooldownTime: 0.1
+  coyoteTime: 0.1
+  wallCoyoteTime: 0.1
   environmentLayerMask:
     serializedVersion: 2
     m_Bits: 64
