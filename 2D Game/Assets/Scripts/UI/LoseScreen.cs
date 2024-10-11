@@ -43,7 +43,8 @@ public class LoseScreen : MonoBehaviour
 
     private void QuitButtonPressed()
     {
-        SceneManager.LoadScene("MainMenu");
+        // The same as just directly changing the scene here, but nicer
+        GameManager.Instance.ReturnToMainMenu();
     }
 
     private void ReceivedOnPlayerLost()

@@ -59,14 +59,15 @@ public class WalkUntilObstacleAI : MonoBehaviour
             rb.MovePosition(newPosition);
 
             // If the player is about to move into a wall or off a ledge
-            if (CheckIsOnWall() || !CheckIsOnLedge())
+            if (CheckIsOnWall() || CheckIsOnLedge())
             {
                 // Reverse the movement direction
                 // TODO: Could do this more cleanly I think
                 Vector2 newDirection = new Vector2((direction.x * -1), (direction.y * -1));
+                direction = newDirection;
             }
 
-            yield return null;
+            yield return new WaitForFixedUpdate();
 
         }
     }
@@ -96,16 +97,16 @@ public class WalkUntilObstacleAI : MonoBehaviour
 
         if (direction == Vector2.right)
         {
-            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, new Vector2(1f, -1f), 0.1f, environmentLayerMask);
+            boxCastHit = Physics2D.BoxCast(new Vector2(boxCollider.bounds.max.x + 0.1f, boxCollider.bounds.min.y), boxCollider.bounds.size * 0.1f, 0, Vector2.down, 0.1f, environmentLayerMask);
         }
         else
         {
-            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, new Vector2(-1f, -1f), 0.1f, environmentLayerMask);
+            boxCastHit = Physics2D.BoxCast(new Vector2(boxCollider.bounds.min.x - 0.1f, boxCollider.bounds.min.y), boxCollider.bounds.size * 0.1f, 0, Vector2.down, 0.1f, environmentLayerMask);
         }
 
 
         // Return true if a wall is found, false if not
-        return (boxCastHit.collider != null);
+        return (boxCastHit.collider == null);
 
     }
 

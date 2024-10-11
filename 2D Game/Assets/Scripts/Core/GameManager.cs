@@ -127,9 +127,25 @@ public class GameManager : MonoBehaviour
         CheckpointManager.Instance.UpdateCheckpoint(newCheckpoint);
     }
 
+    public void SetNextLevel(string nextLevelName)
+    {
+        gameState.SetNextLevel(nextLevelName);
+    }
+
+    public void GoToNextLevel()
+    {
+        SceneManager.LoadScene(gameState.GetNextLevel());
+    }
+
     public void RestartLevel()
     {
         gameState.RestartLevel();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene(gameState.GetMainMenuSceneName());
+        // This also resets the next level automatically, since GameState updates that itself when it resets the game state!
     }
 
     #endregion

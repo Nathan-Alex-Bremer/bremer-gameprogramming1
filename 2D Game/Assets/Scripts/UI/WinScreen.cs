@@ -39,11 +39,13 @@ public class WinScreen : MonoBehaviour
     private void NextLevelButtonPressed()
     {
         // TODO: How to go to next level in sequence
+        GameManager.Instance.GoToNextLevel();
     }
 
     private void QuitButtonPressed()
     {
-        SceneManager.LoadScene("MainMenu");
+        // The same as just directly changing the scene here, but nicer
+        GameManager.Instance.ReturnToMainMenu();
     }
 
     private void ReceivedOnPlayerWon()

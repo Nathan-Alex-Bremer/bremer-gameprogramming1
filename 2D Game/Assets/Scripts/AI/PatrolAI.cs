@@ -77,7 +77,7 @@ public class PatrolAI : MonoBehaviour
             }
             else
             {
-                yield return null;
+                yield return new WaitForFixedUpdate();
             }
 
         }

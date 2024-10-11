@@ -29,12 +29,15 @@ public class MainMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        
+        playButton.clicked -= PlayButtonPressed;
+        creditsButton.clicked -= CreditsButtonPressed;
+        quitButton.clicked -= QuitButtonPressed;
     }
 
     private void PlayButtonPressed()
     {
-        // TODO: How to load in next level
+        // Sends the player to the first level (automatically queued up)
+        GameManager.Instance.GoToNextLevel();
     }
 
     private void CreditsButtonPressed()

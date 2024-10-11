@@ -20,7 +20,9 @@ public class GameState : MonoBehaviour
     #endregion
 
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string firstLevelName = "Level1";
     [SerializeField] private string creditsSceneName = "Credits";
+    private string nextLevelName;
     private string currentSceneName = string.Empty;
 
     public GameStatus currentGameStatus {  get; private set; }
@@ -120,6 +122,9 @@ public class GameState : MonoBehaviour
         onPlayerLostLife.RemoveAllListeners();
         onPlayerRestoreLives.RemoveAllListeners();
 
+        // Resetting next level to level 1
+        nextLevelName = firstLevelName;
+
         PlayerRestoreLives();
     }
 
@@ -215,6 +220,27 @@ public class GameState : MonoBehaviour
     public int GetPlayerLives()
     {
         return playerLives;
+    }
+
+    // Level Transitions
+    public string GetNextLevel()
+    {
+        return nextLevelName;
+    }
+
+    public void SetNextLevel(string newNextLevel)
+    {
+        nextLevelName = newNextLevel;
+    }
+
+    public string GetMainMenuSceneName()
+    {
+        return mainMenuSceneName;
+    }
+
+    public string GetFirstLevelName()
+    {
+        return firstLevelName;
     }
 
     #endregion
