@@ -134,6 +134,7 @@ public class GameManager : MonoBehaviour
 
     public void GoToNextLevel()
     {
+        Debug.Log("Going to next level!");
         SceneManager.LoadScene(gameState.GetNextLevel());
     }
 
@@ -146,6 +147,17 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(gameState.GetMainMenuSceneName());
         // This also resets the next level automatically, since GameState updates that itself when it resets the game state!
+    }
+
+    // Player object alteration
+    public void SetPlayerGravityScale(float gravityScale)
+    {
+        playerRigidbody.gravityScale = gravityScale;
+    }
+
+    public void PlayerApplyForce(Vector2 direction, float force)
+    {
+        playerRigidbody.AddForce(direction * force, ForceMode2D.Impulse);
     }
 
     #endregion

@@ -25,8 +25,6 @@ public class CheckpointManager : MonoBehaviour
         // If we don't have a Singleton instance for the GameManager yet then it's this one now, otherwise this one is unnecessary and must be destroyed
         if (_instance == null)
         {
-            // We want this object to persist between scenes
-            DontDestroyOnLoad(gameObject);
             _instance = this;
         }
         else

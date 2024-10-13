@@ -7,7 +7,7 @@
             <ui:Button text="Begin Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="play-button" class="main-menu-button" />
             <ui:Button text="Credits" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-button" class="main-menu-button" />
             <ui:Button text="Quit Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="quit-button" class="main-menu-button" />
-            <ui:VisualElement name="credits-container" style="align-self: center; width: 800px; height: 100px; align-items: center; justify-content: center;">
+            <ui:VisualElement name="credits-container" style="align-self: center; width: 800px; height: 100px; align-items: center; justify-content: center; visibility: hidden;">
                 <ui:Label tabindex="-1" text="Game by Nathan Bremer. All assets belong to whoever Ryan got them from." parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-text" style="font-size: 24px; align-self: center; -unity-text-align: upper-center;" />
             </ui:VisualElement>
         </ui:VisualElement>

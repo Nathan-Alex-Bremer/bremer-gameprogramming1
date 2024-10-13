@@ -210,7 +210,7 @@ MonoBehaviour:
   maxHorizontalSpeed: 9
   accelerationRate: 90
   decelerationRate: 27
-  jumpForce: 18
+  jumpForce: 21
   wallJumpForce: 10
   maxVerticalSpeed: 20
   jumpBufferTime: 0.15

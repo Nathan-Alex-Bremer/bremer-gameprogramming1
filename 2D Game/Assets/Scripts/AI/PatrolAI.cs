@@ -8,7 +8,8 @@ public class PatrolAI : MonoBehaviour
     [SerializeField] private float walkDuration = 5.0f;
     [SerializeField] private float waitTime = 1.0f;
     [SerializeField] private LayerMask wallLayerMask;
-
+    [SerializeField] private bool ignoreWalls = false;
+ 
     [SerializeField] private Vector2 direction = Vector2.right;
 
     private SpriteRenderer spriteRenderer;
@@ -43,8 +44,8 @@ public class PatrolAI : MonoBehaviour
         {
             
 
-            // Only try to move the player if they're not next to a wall
-            if (!CheckIsOnWall())
+            // Only try to move the player if they're not next to a wall (unless we're ignoring them)
+            if (ignoreWalls || !CheckIsOnWall())
             {
                 // Picking a new position a bit ahead of the current position
                 // TODO: Looks messy, could be made less messy

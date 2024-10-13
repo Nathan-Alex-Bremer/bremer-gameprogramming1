@@ -18,7 +18,7 @@ public class WinScreen : MonoBehaviour
         nextLevelButton = root.Q<Button>("next-level-button");
         quitButton = root.Q<Button>("quit-button");
 
-        // nextLevelButton.clicked += NextLevelButtonPressed;
+        nextLevelButton.clicked += NextLevelButtonPressed;
         quitButton.clicked += QuitButtonPressed;
 
         Debug.Log("Adding listeners to WinScreen!");
@@ -29,7 +29,7 @@ public class WinScreen : MonoBehaviour
 
     private void OnDestroy()
     {
-        // nextLevelButton.clicked -= NextLevelButtonPressed;
+        nextLevelButton.clicked -= NextLevelButtonPressed;
         quitButton.clicked -= QuitButtonPressed;
 
         GameState.Instance.onPlayerWon.RemoveListener(ReceivedOnPlayerWon);
