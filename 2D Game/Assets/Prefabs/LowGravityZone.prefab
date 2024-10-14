@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1479748159461811702}
   - component: {fileID: 1234176545964285321}
   - component: {fileID: 5223122101173182668}
-  - component: {fileID: 2753857727549704153}
+  - component: {fileID: 7086862739208513418}
   m_Layer: 0
   m_Name: LowGravityZone
   m_TagString: Untagged
@@ -131,7 +131,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2753857727549704153
+--- !u!114 &7086862739208513418
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,8 +140,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 7737869250236380860}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59c1a32ff3c72aa4299bdc3176148a33, type: 3}
+  m_Script: {fileID: 11500000, guid: cf27929531d7dac4599a8b60aa397347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  direction: {x: -1, y: 0}
-  force: 1.5

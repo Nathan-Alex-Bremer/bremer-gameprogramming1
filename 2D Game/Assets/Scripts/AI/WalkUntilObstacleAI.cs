@@ -13,7 +13,8 @@ public class WalkUntilObstacleAI : MonoBehaviour
 
     private Vector2 direction = Vector2.right;
 
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator animator;
     private Rigidbody2D rb;
     private BoxCollider2D boxCollider;
 
@@ -23,7 +24,6 @@ public class WalkUntilObstacleAI : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
 
@@ -63,6 +63,11 @@ public class WalkUntilObstacleAI : MonoBehaviour
             {
                 // Reverse the movement direction
                 // TODO: Could do this more cleanly I think
+
+                animator.SetBool("Moving", false);
+                yield return new WaitForSeconds(waitTime);
+                animator.SetBool("Moving", true);
+
                 Vector2 newDirection = new Vector2((direction.x * -1), (direction.y * -1));
                 direction = newDirection;
             }
@@ -78,11 +83,11 @@ public class WalkUntilObstacleAI : MonoBehaviour
 
         if (direction == Vector2.right)
         {
-            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, Vector2.right, 0.1f, wallLayerMask);
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size * 0.95f, 0, Vector2.right, 0.12f, wallLayerMask);
         }
         else
         {
-            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, Vector2.left, 0.1f, wallLayerMask);
+            boxCastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size * 0.95f, 0, Vector2.left, 0.12f, wallLayerMask);
         }
 
 

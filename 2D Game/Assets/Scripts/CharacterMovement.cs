@@ -15,12 +15,14 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private float maxHorizontalSpeed = 9f;
     [SerializeField] private float accelerationRate = 9f;
     [SerializeField] private float decelerationRate = 9f;
+    [SerializeField] private float slipperyDecelerationRate = 2f;
     [SerializeField] private float jumpForce = 10f;
     [SerializeField] private float wallJumpForce = 10f;
     [SerializeField] private float maxVerticalSpeed = 20f;
 
     private bool isGrounded = false;
     private bool wasGroundedLastFrame = false;
+    private bool isOnSlippery = false;
 
     // Controls jump buffering leniency
     [SerializeField] private float jumpBufferTime = 0.25f;
@@ -40,9 +42,13 @@ public class CharacterMovement : MonoBehaviour
     private bool wasOnWallLastFrame = false;
     private bool hasWallJumped = false;
 
+    private bool isRunning = false;
+    private bool wasRunningLastFrame = false;
+
     [Tooltip("The layer(s) that the game considers to be part of the environment for the purposes of ground detection")]
     [SerializeField] private LayerMask environmentLayerMask;
     [SerializeField] private LayerMask wallLayerMask;
+    [SerializeField] private LayerMask slipperyLayerMask;
 
     private Vector2 movementInput;
 
@@ -52,6 +58,11 @@ public class CharacterMovement : MonoBehaviour
     private BoxCollider2D boxCollider2D;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
+    [SerializeField] private AudioSource singleAudioSource;
+    [SerializeField] private AudioSource loopAudioSource;
+
+    [SerializeField] private AudioClip runClip;
+    [SerializeField] private AudioClip landClip;
     #endregion
 
     #region Unity Functions
@@ -73,6 +84,7 @@ public class CharacterMovement : MonoBehaviour
     {
         CheckIsGrounded();
         CheckIsOnWall();
+        CheckIsOnSlippery();
 
         MoveHorizontal();
         LimitHorizontalVeclocity();
@@ -237,16 +249,43 @@ public class CharacterMovement : MonoBehaviour
 
     public void MoveHorizontal()
     {
+        wasRunningLastFrame = isRunning;
+
         if (Mathf.Abs(movementInput.x) > 0.01)
         {
             Vector2 dir = new Vector2(movementInput.x, 0f);
             rigidbody.AddForce(dir * accelerationRate, ForceMode2D.Force);
+
+            if (isGrounded && !wasRunningLastFrame)
+            {
+                isRunning = true;
+                loopAudioSource.clip = runClip;
+                loopAudioSource.Play();
+            }
         }
 
         else if (isGrounded && Mathf.Abs(rigidbody.velocity.x) > 0.1f)
         {
             Vector2 dir = new Vector2(Mathf.Sign(rigidbody.velocity.x) * -1f, 0f);
-            rigidbody.AddForce(dir * decelerationRate, ForceMode2D.Force);
+
+            if (isOnSlippery)
+            {
+                Debug.Log("MoveHorizontal: Is on slippery!");
+                rigidbody.AddForce(dir * (slipperyDecelerationRate), ForceMode2D.Force);
+            }
+            else
+            {
+                rigidbody.AddForce(dir * decelerationRate, ForceMode2D.Force);
+            }
+            
+        }
+
+        else if(wasRunningLastFrame)
+        {
+
+            isRunning = false;
+            loopAudioSource.Stop();
+            
         }
     }
 
@@ -279,6 +318,8 @@ public class CharacterMovement : MonoBehaviour
             if (!wasGroundedLastFrame)
             {
                 coyoteTimeLeft = coyoteTime;
+                singleAudioSource.clip = landClip;
+                singleAudioSource.Play();
             }
             // Resetting the player's wall jump on landing
             if (hasWallJumped)
@@ -336,6 +377,21 @@ public class CharacterMovement : MonoBehaviour
                 wallCoyoteTimeLeft -= Time.deltaTime;
             }
         }
+    }
+
+    public void CheckIsOnSlippery()
+    {
+        Debug.Log("CheckIsOnSlippery: Is on slippery!");
+
+        RaycastHit2D boxCastHit = Physics2D.BoxCast(boxCollider2D.bounds.center, boxCollider2D.bounds.size, 0, Vector2.down, 0.1f, slipperyLayerMask);
+
+        isOnSlippery = (boxCastHit.collider != null);
+
+    }
+
+    public void SuddenlyDead()
+    {
+        animator.SetTrigger("Dead");
     }
 
 

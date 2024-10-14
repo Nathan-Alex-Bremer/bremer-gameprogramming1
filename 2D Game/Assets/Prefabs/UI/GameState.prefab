@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainMenuSceneName: MainMenu
   firstLevelName: SampleScene
-  creditsSceneName: Credits
+  creditsSceneName: CreditsScene
   onGamePaused:
     m_PersistentCalls:
       m_Calls: []

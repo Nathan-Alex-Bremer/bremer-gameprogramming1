@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
         GameState.Instance.onGameResumed.AddListener(OnGameResumedReceived);
         GameState.Instance.onPlayerWon.AddListener(OnPlayerWonReceived);
         GameState.Instance.onPlayerLost.AddListener(OnPlayerLostReceived);
+        GameState.Instance.onPlayerLostLife.AddListener(OnPlayerLostLifeReceived);
     }
 
     private void OnDestroyed()
@@ -38,6 +39,7 @@ public class PlayerController : MonoBehaviour
         GameState.Instance.onGameResumed.RemoveListener(OnGameResumedReceived);
         GameState.Instance.onPlayerWon.RemoveListener(OnPlayerWonReceived);
         GameState.Instance.onPlayerLost.RemoveListener(OnPlayerLostReceived);
+        GameState.Instance.onPlayerLostLife.RemoveListener(OnPlayerLostLifeReceived);
     }
 
     private void OnEnable()
@@ -150,6 +152,12 @@ public class PlayerController : MonoBehaviour
     private void OnPlayerLostReceived()
     {
         SwitchActionMap("");
+    }
+
+    // Hacky solution to an animator bug
+    private void OnPlayerLostLifeReceived()
+    {
+        characterMovement.SuddenlyDead();
     }
 
     #endregion
