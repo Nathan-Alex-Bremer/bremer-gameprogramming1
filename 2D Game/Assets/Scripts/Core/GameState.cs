@@ -37,7 +37,7 @@ public class GameState : MonoBehaviour
 
     #region Player Data
 
-    private int playerLives = 3;
+    private int playerLives = 9;
     private bool playerDead = false;
     private float invincibilityTime = 1f;
     private IEnumerator invincibilityCoroutine;
@@ -181,7 +181,7 @@ public class GameState : MonoBehaviour
     public void PlayerRestoreLives()
     {
         Debug.Log("Restoring lives!");
-        playerLives = 3;
+        playerLives = 9;
         onPlayerRestoreLives.Invoke();
     }
 
