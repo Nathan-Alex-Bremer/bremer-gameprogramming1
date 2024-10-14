@@ -32,6 +32,37 @@ Transform:
   - {fileID: 3822185461804092589}
   m_Father: {fileID: 6193649585794502170}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3819458923882852763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4048154782312561798}
+  m_Layer: 0
+  m_Name: CameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4048154782312561798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3819458923882852763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6193649585794502170}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8244074331458130844
 GameObject:
   m_ObjectHideFlags: 0
@@ -49,7 +80,7 @@ GameObject:
   - component: {fileID: 5297676178080375743}
   m_Layer: 0
   m_Name: Character
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68,6 +99,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4228026886764248764}
+  - {fileID: 4048154782312561798}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1474269530332983282
@@ -79,8 +111,8 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8244074331458130844}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: 8cca09d8677bdc0428d444249e988f06, type: 3}
+  m_Controller: {fileID: 9100000, guid: 17345a13a6dd9f64bb1a1a84f01e2aa0, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -257,10 +289,10 @@ MonoBehaviour:
   audioSource: {fileID: 5078432218341228621}
   characterModel: {fileID: 4228026886764248764}
   accelerationRate: 60
-  decelerationRate: 60
-  maxWalkSpeed: 4
-  maxSprintSpeed: 7
-  maxVerticalSpeed: 25
+  decelerationRate: 12
+  maxWalkSpeed: 1
+  maxSprintSpeed: 4
+  maxVerticalSpeed: 10
   maxJumps: 2
   jumpCooldown: 0.25
   airControlMultiplier: 0.4
