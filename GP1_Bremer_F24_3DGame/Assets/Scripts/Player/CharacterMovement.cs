@@ -57,6 +57,12 @@ public class CharacterMovement : BaseMovement
         CalculateCameraRelativeInput();
         // Rotating our character visually (no physics) to face toward our movement
         RotateCharacter();
+
+        // Set animator parameters
+        // Set horizontal speed to the length of our movement vector
+        animator.SetFloat("HorizontalSpeed", GetHorizontalRBVelocity().magnitude);
+        // Set is falling boolean to whether our y velocity is negative
+        animator.SetBool("IsFalling", rigidbody.velocity.y < 0f);
     }
 
     #region Custom Functions
@@ -207,6 +213,9 @@ public class CharacterMovement : BaseMovement
             float adjustedJumpForce = jumpForce - rigidbody.velocity.y;
             rigidbody.AddForce(Vector3.up * adjustedJumpForce, ForceMode.VelocityChange);
 
+            // Let the animator know we jumped
+            animator.SetTrigger("Jump");
+
             // Start our jump cooldown coroutine
             readyToJump = false;
 
@@ -275,8 +284,21 @@ public class CharacterMovement : BaseMovement
                                         out hit,                        // RaycastHit object that receives info about what we hit
                                         groundCheckDistance,            // Distance of our ray
                                         environmentLayerMask            // LayerMask to specify which layers our cast can hit
-                                        );   
-        
+                                        );
+
+        // Double-checking in the case we're overlapping the ground
+        if (!isGrounded)
+        {
+            // Collider check identical to the bottom of our capsule to see if it's overlapping anything we consider to be the ground
+            Collider[] colliders = Physics.OverlapSphere(p1, capsuleCollider.radius + groundCheckDistance, environmentLayerMask);
+
+            // We're on the ground if there's at least one collider around the bottom of our capsule
+            isGrounded = (colliders.Length > 0);
+        }
+
+        // Tell the animator if we're on the ground
+        animator.SetBool("IsGrounded", isGrounded);
+
         // Ground state change checking
         if (!wasGroundedLastFrame && isGrounded)
         {
