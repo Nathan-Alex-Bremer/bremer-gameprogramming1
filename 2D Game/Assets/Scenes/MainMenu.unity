@@ -478,7 +478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainMenuSceneName: MainMenu
   firstLevelName: Level1
-  creditsSceneName: Credits
+  creditsSceneName: CreditsScene
   onGamePaused:
     m_PersistentCalls:
       m_Calls: []

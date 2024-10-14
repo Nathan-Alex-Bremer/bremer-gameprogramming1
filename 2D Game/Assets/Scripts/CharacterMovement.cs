@@ -280,7 +280,8 @@ public class CharacterMovement : MonoBehaviour
             
         }
 
-        else if(wasRunningLastFrame)
+        // Ugly but should work?
+        if (wasRunningLastFrame && (Mathf.Abs(movementInput.x) <= 0.01 || !isGrounded))
         {
 
             isRunning = false;
