@@ -464,7 +464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd5db77a8c33b454fab7c34ceb393f55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timerValue: 30
+  timerValue: 60
   heartUIElement: {fileID: 9197481963319205126, guid: 2756a8e48c6ab9f4eb489c28ec0a13dc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
