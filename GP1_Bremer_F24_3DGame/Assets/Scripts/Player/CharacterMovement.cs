@@ -249,12 +249,14 @@ public class CharacterMovement : BaseMovement
     public override void StartSprinting()
     {
         isSprinting = true;
+        currentMaxSpeed = maxSprintSpeed;
     }
 
     // Tell the character to stop sprinting
     public override void StopSprinting()
     {
         isSprinting = false;
+        currentMaxSpeed = maxWalkSpeed;
     }
 
     #endregion
@@ -325,4 +327,27 @@ public class CharacterMovement : BaseMovement
     #endregion
 
     #endregion
+
+    // OnDrawGizmosSelected() to only activate when the object is selected
+
+    private void OnDrawGizmos()
+    {
+        // Show our ground check
+        // ? = ternary expression operator/shorthand if statement
+        // value = (condition ? trueValue : falseValue);
+        Gizmos.color = isGrounded ? Color.green : Color.red;
+
+        //if (isGrounded )
+        //{
+        //    Gizmos.color = Color.green;
+        //}
+        //else
+        //{
+        //    Gizmos.color= Color.red;
+        //}
+
+        // Add radius to just the y axis of our position (this is how we find p1)
+        Vector3 p1 = transform.position + (Vector3.up * (capsuleCollider.radius - groundCheckDistance));
+        Gizmos.DrawWireSphere(p1, capsuleCollider.radius);
+    }
 }
