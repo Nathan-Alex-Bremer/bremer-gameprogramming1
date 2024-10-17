@@ -54,6 +54,9 @@ public class CharacterMovement : BaseMovement
         CalculateCameraRelativeInput();
 
         RotateCharacter();
+
+        animator.SetFloat("HorizontalSpeed", GetHorizontalRBVelocity().magnitude);
+        animator.SetBool("IsFalling", rigidbody.velocity.y < 0);
     }
 
     #endregion
@@ -162,6 +165,8 @@ public class CharacterMovement : BaseMovement
             float adjustedJumpForce = jumpForce - rigidbody.velocity.y;
             rigidbody.AddForce(Vector3.up * adjustedJumpForce, ForceMode.VelocityChange);
 
+            animator.SetTrigger("Jump");
+
             readyToJump = false;
             StartCoroutine(JumpCooldownCoroutine());
         }
@@ -176,17 +181,22 @@ public class CharacterMovement : BaseMovement
 
     public override void CancelJump()
     {
-        base.CancelJump();
+        if (rigidbody.velocity.y > 0f)
+        {
+            rigidbody.AddForce(Vector3.down * (rigidbody.velocity.y * 0.5f), ForceMode.VelocityChange);
+        }
     }
 
     public override void StartSprinting()
     {
-        base.StartSprinting();
+        isSprinting = true;
+        currentMaxSpeed = maxSprintSpeed;
     }
 
     public override void StopSprinting()
     {
-        base.StopSprinting();
+        isSprinting = false;
+        currentMaxSpeed = maxWalkSpeed;
     }
 
     private void CheckIsGrounded()
@@ -224,7 +234,7 @@ public class CharacterMovement : BaseMovement
         }
 
         // Tell the animator if we're on the ground
-        // animator.SetBool("IsGrounded", isGrounded);
+        animator.SetBool("IsGrounded", isGrounded);
 
         // Ground state change checking
         if (!wasGroundedLastFrame && isGrounded)
