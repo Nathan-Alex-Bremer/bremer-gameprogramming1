@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Component / Object References")]
     [SerializeField] private BaseMovement baseMovement;
+    [SerializeField] private CharacterInteractManager characterInteractManager;
 
     #endregion
 
@@ -77,6 +78,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Sprint.performed += SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled += SprintActionCanceled;
+
+        playerInputActions.Player.Interact.performed += InteractActionPerformed;
     }
 
     private void UnsubscribeInputActions()
@@ -95,6 +98,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Sprint.performed -= SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled -= SprintActionCanceled;
+
+        playerInputActions.Player.Interact.performed -= InteractActionPerformed;
     }
 
     /// <summary>
@@ -180,6 +185,12 @@ public class PlayerController : MonoBehaviour
     {
         baseMovement.StopSprinting();
         Debug.Log("The player is no longer sprinting!");
+    }
+
+    private void InteractActionPerformed(InputAction.CallbackContext context)
+    {
+        characterInteractManager.Interact();
+        Debug.Log("The player is trying to interact!");
     }
 
     #endregion
