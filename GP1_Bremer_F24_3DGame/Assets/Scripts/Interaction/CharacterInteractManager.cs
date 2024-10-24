@@ -52,7 +52,7 @@ public class CharacterInteractManager : MonoBehaviour
         interactableObjects.Add(interactableToTrack);
     } 
     
-    private void StopTrackingInteractable(IInteractable trackedInteractable)
+    public void StopTrackingInteractable(IInteractable trackedInteractable)
     {
         // If we're tracking this object
         if (interactableObjects.Contains(trackedInteractable))
