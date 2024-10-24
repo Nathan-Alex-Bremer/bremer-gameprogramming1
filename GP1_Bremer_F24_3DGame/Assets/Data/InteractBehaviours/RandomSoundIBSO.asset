@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a67a6460521ca4c810d2fb6938bada, type: 3}
+  m_Name: RandomSoundIBSO
+  m_EditorClassIdentifier: 
+  audioClips:
+  - {fileID: 8300000, guid: e54f854441e4f484d8ea3547c7925dd3, type: 3}
+  - {fileID: 8300000, guid: d683100339608a94fb3e1c102092f9aa, type: 3}
+  - {fileID: 8300000, guid: 42613a37a0c06694ab9028651d71137e, type: 3}
+  - {fileID: 8300000, guid: 7fb41df84cb32d84587b6366938f9080, type: 3}
+  - {fileID: 8300000, guid: 3afe557fa1f6bb64d9bd1b6ff6f0a94b, type: 3}
