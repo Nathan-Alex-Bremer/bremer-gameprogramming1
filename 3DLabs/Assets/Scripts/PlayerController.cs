@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 movementInput;
 
     [SerializeField] private BaseMovement baseMovement;
+    [SerializeField] private CharacterInteractManager characterInteractManager;
 
     #endregion
 
@@ -60,6 +61,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Sprint.performed += SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled += SprintActionCanceled;
+
+        playerInputActions.Player.Interact.performed += InteractActionPerformed;
     }
 
     private void UnsubscribeInputActions()
@@ -73,6 +76,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Sprint.performed -= SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled -= SprintActionCanceled;
+
+        playerInputActions.Player.Interact.performed -= InteractActionPerformed;
     }
 
     #endregion
@@ -117,6 +122,12 @@ public class PlayerController : MonoBehaviour
     }
 
     #endregion
+
+    private void InteractActionPerformed(InputAction.CallbackContext context)
+    {
+        Debug.Log("Player is trying to interact!");
+        characterInteractManager.Interact();
+    }
 
     #region Pause Callbacks
 
