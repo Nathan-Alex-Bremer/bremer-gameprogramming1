@@ -1,0 +1,3 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="collectible-element" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Art/Sprites/starsprite.png?fileID=2800000&amp;guid=79a17e6d5bcfe0b4ab0473a7912e165c&amp;type=3#starsprite&quot;); height: 64px; width: 64px;" />
+</ui:UXML>
