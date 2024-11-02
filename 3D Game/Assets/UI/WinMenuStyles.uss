@@ -1,0 +1,26 @@
+.win-menu-button {
+    width: 400px;
+    height: 100px;
+    font-size: 32px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background-color: rgb(134, 237, 149);
+}
+
+.win-menu-button:hover {
+    width: 400px;
+    height: 100px;
+    font-size: 32px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background-color: rgb(185, 236, 187);
+    scale: 1.1 1.1;
+    transition-property: all, scale, background-color;
+    transition-duration: 0s, 0.1s, 0.1s;
+    transition-timing-function: ease, ease, ease;
+    transition-delay: 0s, 0s, 0s;
+}
