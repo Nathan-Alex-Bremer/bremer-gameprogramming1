@@ -10,17 +10,21 @@ public class PlayerNotInRangeCondition : Condition
 
     public override bool Evaluate(Blackboard blackboard)
     {
-        
+        Debug.Log("NotInRange Condition call");
         if (blackboard is AIBlackboard aiBlackboard)
         {
+            Debug.Log("NotInRange AI Blackboard pass");
             if (aiBlackboard.chaseTarget == null) return false;
             Vector3 vectorToChaseTarget = (aiBlackboard.chaseTarget.position - aiBlackboard.owningController.transform.position);
 
-            float sqrDistanceToChaseTarget = vectorToChaseTarget.magnitude;
+            float sqrDistanceToChaseTarget = vectorToChaseTarget.sqrMagnitude;
+            Debug.Log(sqrDistanceToChaseTarget);
 
-            bool chaseTargetInRange = (sqrDistanceToChaseTarget <= maxDistanceFromPlayer * maxDistanceFromPlayer);
+            bool chaseTargetNotInRange = (sqrDistanceToChaseTarget >= maxDistanceFromPlayer * maxDistanceFromPlayer);
 
-            return (chaseTargetInRange);
+            Debug.Log(chaseTargetNotInRange);
+
+            return (chaseTargetNotInRange);
         }
         return false;
     }

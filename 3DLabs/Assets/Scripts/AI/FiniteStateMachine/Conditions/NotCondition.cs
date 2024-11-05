@@ -11,13 +11,10 @@ public class NotCondition : Condition
 
     public override bool Evaluate(Blackboard blackboard)
     {
+        Debug.Log("Not Condition call");
         if (baseCondition != null)
         {
-            if (baseCondition.Evaluate(blackboard) == false)
-            {
-                return true;
-            }
-
+            return !(baseCondition.Evaluate(blackboard));
             
         }
         return false;

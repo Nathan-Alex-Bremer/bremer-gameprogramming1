@@ -7,7 +7,9 @@ public class PatrolAction : Action
 {
     public override void Act(Blackboard blackboard)
     {
+        // Debug.Log("Act checkpoint 1");
         if (blackboard.owningController is not AIStateController) { return; }
+        // Debug.Log("Act checkpoint 2");
         Patrol(blackboard);
     }
 
@@ -15,11 +17,13 @@ public class PatrolAction : Action
     {
         if (blackboard is AIBlackboard aiBlackboard)
         {
+            // Debug.Log("Attempting to patrol");
             aiBlackboard.navMeshAgent.destination = aiBlackboard.patrolWaypoints[aiBlackboard.nextWaypoint].position;
             aiBlackboard.navMeshAgent.isStopped = false;
 
-            if (aiBlackboard.navMeshAgent.remainingDistance <= aiBlackboard.navMeshAgent.stoppingDistance && aiBlackboard.navMeshAgent.pathPending)
+            if (aiBlackboard.navMeshAgent.remainingDistance <= aiBlackboard.navMeshAgent.stoppingDistance && !aiBlackboard.navMeshAgent.pathPending)
             {
+                // Debug.Log("Patrol reached target position");
                 aiBlackboard.nextWaypoint = ((aiBlackboard.nextWaypoint + 1) % aiBlackboard.patrolWaypoints.Count);
             } 
         }

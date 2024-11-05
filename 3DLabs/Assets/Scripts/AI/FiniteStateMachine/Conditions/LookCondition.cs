@@ -9,7 +9,7 @@ public class LookCondition : Condition
     {
         if (blackboard is AIBlackboard aiBlackboard)
         {
-            
+            return Look(aiBlackboard);
         }
         return false;
     }

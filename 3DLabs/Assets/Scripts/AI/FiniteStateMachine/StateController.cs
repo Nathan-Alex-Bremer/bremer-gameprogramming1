@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class StateController : MonoBehaviour
@@ -10,10 +11,16 @@ public class StateController : MonoBehaviour
     [Header("Blackboard Variables")]
     public Blackboard blackboard;
 
-    private void Awake()
+    public void Awake()
+    {
+        InitializeStateController();
+    }
+
+    public void Update()
     {
         blackboard.IncrementStateTime(Time.deltaTime);
         currentState.UpdateState(blackboard);
+        // Debug.Log("Beginning in state: " + currentState);
     }
 
     public virtual void InitializeStateController()

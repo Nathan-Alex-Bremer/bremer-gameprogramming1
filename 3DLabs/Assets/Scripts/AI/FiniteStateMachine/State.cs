@@ -29,6 +29,7 @@ public class State : ScriptableObject
     {
         foreach (Action updateAction in updateActions)
         {
+            // Debug.Log("UpdateState");
             updateAction.Act(blackboard);
         }
         CheckTransitions(blackboard);
@@ -52,6 +53,7 @@ public class State : ScriptableObject
 
             if (conditionSucceeded)
             {
+                Debug.Log("Condition succeeded");
                 blackboard.owningController.TransitionToState(transition.nextState);
                 break;
             }

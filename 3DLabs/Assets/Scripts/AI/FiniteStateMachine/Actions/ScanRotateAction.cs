@@ -8,6 +8,7 @@ public class ScanRotateAction : Action
     public override void Act(Blackboard blackboard)
     {
         if (blackboard.owningController is not AIStateController) { return; }
+        ScanRotate(blackboard);
     }
 
     private void ScanRotate(Blackboard blackboard)
