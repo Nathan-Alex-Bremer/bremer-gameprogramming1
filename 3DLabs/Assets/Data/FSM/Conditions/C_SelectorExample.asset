@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: C_SelectorExample
   m_EditorClassIdentifier: 
   baseConditions:
-  - {fileID: 11400000, guid: b17a93d72e638184ab4182542ac5396f, type: 2}
+  - {fileID: 11400000, guid: a3ecf5f21f0328640bdda558a812e332, type: 2}
   - {fileID: 11400000, guid: e320e5c66bb9bbc4ab53a84b51adaf40, type: 2}
