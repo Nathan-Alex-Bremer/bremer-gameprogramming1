@@ -23,6 +23,11 @@ public class CharacterMovement : BaseMovement
     [SerializeField] private float airControlMultiplier = 0.4f; // The multiplier used to affect the amount of control you have in the air (1 being full control, 0 being none)
     private bool readyToJump = true; // Boolean flag indicating if our jump cooldown is over
 
+    // Coyote Time
+    [SerializeField] private float coyoteTime = 0.2f; // The length of the grace period after leaving a ledge
+    private Coroutine coyoteTimeCoroutine = null; // The coroutine that handles coyote time
+    bool isInCoyoteTime = false; // Indicate if coyote time is ongoing or not
+
     [Header("Player - Rotation")]
     [SerializeField] private float groundRotationRate = 10f; // The rate at which the player rotates when grounded 
     [SerializeField] private float airRotationRate = 3f; // The rate at which the player rotates when airborne
@@ -204,8 +209,21 @@ public class CharacterMovement : BaseMovement
     public override void Jump()
     {
         // If we're ready to jump based on cooldown and either we're on the ground or we have more jumps available
-        if (readyToJump && (isGrounded || currentJump < maxJumps))
+
+        // Added coyote time condition
+        if (readyToJump && ((isGrounded || isInCoyoteTime) || currentJump < maxJumps))
         {
+            // Cancel coyote time
+            if (isInCoyoteTime)
+            {
+                isInCoyoteTime = false;
+                if (coyoteTimeCoroutine != null)
+                {
+                    StopCoroutine(coyoteTimeCoroutine);
+                }
+                coyoteTimeCoroutine = null;
+            }
+
             // Increment jump tracking
             currentJump += 1;
 
@@ -230,6 +248,25 @@ public class CharacterMovement : BaseMovement
         // Wait for jumpCooldown seconds, then end our jump cooldown
         yield return new WaitForSeconds(jumpCooldown);
         readyToJump = true;
+    }
+
+    // Coyote time coroutine
+    private IEnumerator CoyoteTimeCoroutine()
+    {
+        // Indicate that coyote time is currently in progress
+        isInCoyoteTime = true;
+
+        // Wait for coyoteTime amount of seconds
+        yield return new WaitForSeconds(coyoteTime);
+
+        // Expend a jump after coyoteTime expires when becoming airborne (walking off a ledge)
+        currentJump = 1;
+
+        // Coyote time has ended
+        isInCoyoteTime = false;
+
+        // This coroutine has ended, discard our reference
+        coyoteTimeCoroutine = null;
     }
 
 
@@ -310,7 +347,8 @@ public class CharacterMovement : BaseMovement
         else if (wasGroundedLastFrame && !isGrounded) { // If we became airborne this frame
             if (currentJump == 0) // IF we became airborne but did not jump
             {
-                currentJump = 1; // Expend a jump when becoming airborne by walking off a ledge
+                // Start coyote time
+                coyoteTimeCoroutine = StartCoroutine(CoyoteTimeCoroutine());
             }
         }
     }
