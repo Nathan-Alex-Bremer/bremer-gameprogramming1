@@ -108,21 +108,32 @@ public class GameManager : MonoBehaviour
     {
         // PlayerDead was my attempt to prevent the function from running twice at once,
         // didn't work because the function evidently runs to completion before running again
-        if (gameState.GetPlayerDead() == false)
+        if (gameState.GetPlayerDead() == false && gameState.GetPlayerInvincible() == false)
         {
             GameState.Instance.PlayerLoseLife();
 
             // Sending player back to their last checkpoint
-            Vector2 lastCheckpoint = CheckpointManager.Instance.getCurrentCheckpoint();
+            Vector3 lastCheckpoint = CheckpointManager.Instance.getCurrentCheckpoint();
             Debug.Log("Player lost life, moving back to previous checkpoint!");
-            // playerRigidbody.MovePosition(lastCheckpoint); // TODO: Does this work
-            player.transform.position = lastCheckpoint;
+            playerRigidbody.MovePosition(lastCheckpoint); // TODO: Does this work
+            // player.transform.position = lastCheckpoint;
         }
 
     }
 
+    public void PlayerGetCollectible()
+    {
+        gameState.PlayerGetCollectible();
+    }
+
+    public void PlayerPowerup()
+    {
+        if (gameState.GetPlayerInvincible()) { return; }
+        gameState.PlayerPowerup();
+    }
+
     // Calls GameState's UpdateCheckpoint
-    public void UpdateCheckpoint(Vector2 newCheckpoint)
+    public void UpdateCheckpoint(Vector3 newCheckpoint)
     {
         CheckpointManager.Instance.UpdateCheckpoint(newCheckpoint);
     }
@@ -155,7 +166,7 @@ public class GameManager : MonoBehaviour
     //    playerRigidbody.gravityScale = gravityScale;
     //}
 
-    public void PlayerApplyForce(Vector2 direction, float force)
+    public void PlayerApplyForce(Vector3 direction, float force)
     {
         playerRigidbody.AddForce(direction * force, ForceMode.VelocityChange);
     }

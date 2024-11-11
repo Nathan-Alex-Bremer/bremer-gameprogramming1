@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     [Header("Component / Object References")]
     [SerializeField] private BaseMovement baseMovement;
     [SerializeField] private CameraSwap cameraSwap; // Kind of an awkward implementation but OH WELL
-    //[SerializeField] private CharacterInteractManager characterInteractManager;
+    [SerializeField] private CharacterInteractManager characterInteractManager;
 
     #endregion
 
@@ -31,8 +31,8 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         // GameState callback listeners
-        //GameState.Instance.OnGamePaused.AddListener(OnGamePausedReceived);
-        //GameState.Instance.OnGameResumed.AddListener(OnGameResumedReceived);
+        GameState.Instance.onGamePaused.AddListener(OnGamePausedReceived);
+        GameState.Instance.onGameResumed.AddListener(OnGameResumedReceived);
     }
 
     private void OnEnable()
@@ -74,13 +74,13 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Jump.performed += JumpActionPerformed;
         playerInputActions.Player.Jump.canceled += JumpActionCanceled;
 
-        //playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
-        //playerInputActions.UI.TogglePause.performed += TogglePauseActionPerformed;
+        playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
+        playerInputActions.UI.TogglePause.performed += TogglePauseActionPerformed;
 
         playerInputActions.Player.Sprint.performed += SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled += SprintActionCanceled;
 
-        //playerInputActions.Player.Interact.performed += InteractActionPerformed;
+        playerInputActions.Player.Interact.performed += InteractActionPerformed;
 
         playerInputActions.Player.SwapCamera.performed += SwapCameraPerformed;
     }
@@ -96,13 +96,13 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Jump.performed -= JumpActionPerformed;
         playerInputActions.Player.Jump.canceled -= JumpActionCanceled;
 
-        //playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
-        //playerInputActions.UI.TogglePause.performed -= TogglePauseActionPerformed;
+        playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
+        playerInputActions.UI.TogglePause.performed -= TogglePauseActionPerformed;
 
         playerInputActions.Player.Sprint.performed -= SprintActionPerformed;
         playerInputActions.Player.Sprint.canceled -= SprintActionCanceled;
 
-        //playerInputActions.Player.Interact.performed -= InteractActionPerformed;
+        playerInputActions.Player.Interact.performed -= InteractActionPerformed;
 
         playerInputActions.Player.SwapCamera.performed -= SwapCameraPerformed;
     }
@@ -173,12 +173,12 @@ public class PlayerController : MonoBehaviour
         baseMovement.CancelJump();
     }
 
-    //private void TogglePauseActionPerformed(InputAction.CallbackContext context)
-    //{
-    //    Debug.Log("The player is trying to pause/unpause!");
+    private void TogglePauseActionPerformed(InputAction.CallbackContext context)
+    {
+        Debug.Log("The player is trying to pause/unpause!");
 
-    //    GameManager.Instance.TogglePause();
-    //}
+        GameManager.Instance.TogglePause();
+    }
 
     private void SprintActionPerformed(InputAction.CallbackContext context)
     {
@@ -192,11 +192,11 @@ public class PlayerController : MonoBehaviour
         Debug.Log("The player is no longer sprinting!");
     }
 
-    //private void InteractActionPerformed(InputAction.CallbackContext context)
-    //{
-    //    characterInteractManager.Interact();
-    //    Debug.Log("The player is trying to interact!");
-    //}
+    private void InteractActionPerformed(InputAction.CallbackContext context)
+    {
+        characterInteractManager.Interact();
+        Debug.Log("The player is trying to interact!");
+    }
 
     private void SwapCameraPerformed(InputAction.CallbackContext context)
     {

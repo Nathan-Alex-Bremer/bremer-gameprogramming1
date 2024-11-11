@@ -2,17 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CheckpointInteractable : MonoBehaviour
+public class CheckpointInteractable : MonoBehaviour, IInteractable
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Transform checkpointPosition;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip playOnInteractClip;
 
-    // Update is called once per frame
-    void Update()
+    public void Interact(CharacterInteractManager characterInteractManager, CharacterMovement character)
     {
-        
+        GameManager.Instance.UpdateCheckpoint(checkpointPosition.position);
+        audioSource.clip = playOnInteractClip;
+        audioSource.Play();
     }
 }

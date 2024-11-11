@@ -58,6 +58,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "42d5e120-1300-4e05-9153-56dc0cddefb6",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -170,6 +179,17 @@
                     "action": "SwapCamera",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "feb3feb6-0b6f-4087-8b7c-1e78fe7f566b",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -178,7 +198,7 @@
             "id": "ad6bddc3-4fb1-4c4f-aa33-11030b25bf26",
             "actions": [
                 {
-                    "name": "New action",
+                    "name": "TogglePause",
                     "type": "Button",
                     "id": "402d455a-5077-4517-b197-c779d602271a",
                     "expectedControlType": "Button",
@@ -191,11 +211,11 @@
                 {
                     "name": "",
                     "id": "9d1f0aa4-25f2-44a7-a139-679233bde31e",
-                    "path": "",
+                    "path": "<Keyboard>/p",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "TogglePause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

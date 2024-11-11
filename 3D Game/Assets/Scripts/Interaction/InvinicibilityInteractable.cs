@@ -2,17 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InvinicibilityInteractable : MonoBehaviour
+public class InvinicibilityInteractable : MonoBehaviour, IInteractable
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private GameObject powerupItem;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip playOnInteractClip;
+    public void Interact(CharacterInteractManager characterInteractManager, CharacterMovement character)
     {
-        
-    }
+        // Call powerup function
+        GameManager.Instance.PlayerPowerup();
+        audioSource.clip = playOnInteractClip;
+        audioSource.Play();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        // Request that the CharacterInteractManager stop tracking this object, since it's going away
+        characterInteractManager.StopTrackingInteractable(this);
+
+        // Destroy the GameObject the script is on when interacted with
+        Destroy(gameObject);
     }
 }

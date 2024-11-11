@@ -2,8 +2,10 @@
     <Style src="project://database/Assets/UI/MainMenuStyles.uss?fileID=7433441132597879392&amp;guid=a74680a0c6312884bb292012d6478e26&amp;type=3#MainMenuStyles" />
     <ui:VisualElement style="flex-grow: 1;">
         <ui:VisualElement name="background" style="flex-grow: 1; align-items: center; justify-content: center; background-image: url(&quot;project://database/Assets/Art/2D%20Game%20Holdovers/MMBackground.png?fileID=2800000&amp;guid=109849d87e9f7ca42b82b379e793a457&amp;type=3#MMBackground&quot;);">
-            <ui:VisualElement name="logo" style="flex-grow: 0; width: 1500px; height: 225px; align-self: center; background-image: url(&quot;project://database/Assets/Art/2D%20Game%20Holdovers/MMLogo.png?fileID=2800000&amp;guid=8245ece90b910e64697570d27013daa4&amp;type=3#MMLogo&quot;);" />
-            <ui:VisualElement name="spacer" style="flex-grow: 0; align-self: center; height: 200px;" />
+            <ui:Label tabindex="-1" text="3D Platformer Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="logo" style="width: 1500px; height: 225px; -unity-text-align: upper-center; font-size: 128px; -unity-font-style: bold;" />
+            <ui:VisualElement name="spacer-credits" style="flex-grow: 0; align-self: center; height: 200px; visibility: hidden;">
+                <ui:Label tabindex="-1" text="Credits:&#10;- Game by Nathan Bremer&#10;- All models and animations via Mixamo.com (unknown author)&#10;- All textures via ambientcg.com (Lennart Demes)&#10;- Punch Smack Crunch, Impacts Body Hit Stab Squelch of Blood, Cartoon Hit Thud Thump,&#10;   Ding-Dong 2 &amp; 3,  via ZapSplat.com&#10;- Island Beat by Arulo via Mixkit.co&#10;- Valley Sunset by Alejandro Magana via Mixkit.co- - &#10;- Games Worldbeat by Bernardo R. via Mixkit.co&#10;- Low Poly Nature Pack Lite by Augusto Micheli Debard via Fab.com" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-text" style="align-items: center; justify-content: center;" />
+            </ui:VisualElement>
             <ui:Button text="Begin Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="play-button" class="mainmenu-button" />
             <ui:Button text="Credits" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-button" class="mainmenu-button" />
             <ui:Button text="Quit Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="quit-button" class="mainmenu-button" />
