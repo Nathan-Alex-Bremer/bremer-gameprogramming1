@@ -2,17 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LaunchInteractable : MonoBehaviour
+public class LaunchInteractable : MonoBehaviour, IInteractable
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private float launchForce = 10f;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip playOnInteractClip;
+    public void Interact(CharacterInteractManager characterInteractManager, CharacterMovement character)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        GameManager.Instance.PlayerApplyForce(Vector3.up, launchForce);
+        audioSource.clip = playOnInteractClip;
+        audioSource.Play();
     }
 }

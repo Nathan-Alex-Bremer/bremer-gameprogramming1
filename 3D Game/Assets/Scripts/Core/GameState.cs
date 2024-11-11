@@ -35,12 +35,23 @@ public class GameState : MonoBehaviour
     public UnityEvent onPlayerLostLife;
     public UnityEvent onPlayerRestoreLives;
 
+    public UnityEvent onPlayerReceiveCollectible;
+    public UnityEvent onPlayerReceivedAllCollectibles;
+
     #region Player Data
 
     private int playerLives = 9;
     private bool playerDead = false;
-    private float invincibilityTime = 1f;
-    private IEnumerator invincibilityCoroutine;
+    private float deathInvincibilityTime = 1f;
+    private IEnumerator postDeathCoroutine;
+
+    private int playerCollectibles = 0;
+    private int collectiblesNeeded = 3;
+    private bool playerCanWinLevel = false;
+
+    private bool playerInvincible = false;
+    private float powerupInvincibilityTime = 10f;
+    private IEnumerator powerupCoroutine;
 
     #endregion
 
@@ -121,6 +132,8 @@ public class GameState : MonoBehaviour
         onPlayerLost.RemoveAllListeners();
         onPlayerLostLife.RemoveAllListeners();
         onPlayerRestoreLives.RemoveAllListeners();
+        onPlayerReceiveCollectible.RemoveAllListeners();
+        onPlayerReceivedAllCollectibles.RemoveAllListeners();
 
         // Resetting next level to level 1
         nextLevelName = firstLevelName;
@@ -156,6 +169,10 @@ public class GameState : MonoBehaviour
         // Updating the name of the current scene
         currentSceneName = scene.name;
 
+        // Resetting player collectible count
+        playerCollectibles = 0;
+        playerCanWinLevel = false;
+
     }
 
     public void PlayerLoseLife()
@@ -173,8 +190,8 @@ public class GameState : MonoBehaviour
         }
         else
         {
-            invincibilityCoroutine = PostDeathInvincibility(invincibilityTime);
-            StartCoroutine(invincibilityCoroutine);
+            postDeathCoroutine = PostDeathInvincibility(deathInvincibilityTime);
+            StartCoroutine(postDeathCoroutine);
         }
     }
 
@@ -207,19 +224,59 @@ public class GameState : MonoBehaviour
         // Marks player as dead, so they can't take damage
         playerDead = true;
 
-        while (invinTimeLeft > 0)
-        {
-            // Count down time since taking damage until invincibility time reaches 0
-            invinTimeLeft -= Time.deltaTime;
-            yield return null;
-        }
+        yield return new WaitForSeconds(invinTimeLeft);
+
         // Marks player as alive, so they can take damage again
         playerDead = false;
+        postDeathCoroutine = null;
     }
 
     public int GetPlayerLives()
     {
         return playerLives;
+    }
+
+    // Collectible
+
+    public void PlayerGetCollectible()
+    {
+        Debug.Log("GameState PlayerGetCollectible");
+        playerCollectibles += 1;
+        onPlayerReceiveCollectible.Invoke();
+        Debug.Log("Collectibles remaining: " + (collectiblesNeeded - playerCollectibles));
+        // TODO: Reset player position
+        // TODO: Do something if the player runs out of lives
+
+        if (playerCollectibles == collectiblesNeeded)
+        {
+            onPlayerReceivedAllCollectibles.Invoke();
+        }
+    }
+
+    // Powerup
+
+    public void PlayerPowerup()
+    {
+        powerupCoroutine = PowerupInvincibility(powerupInvincibilityTime);
+        StartCoroutine(powerupCoroutine);
+    }
+
+    private IEnumerator PowerupInvincibility(float invincibilityTime)
+    {
+        float invinTimeLeft = invincibilityTime;
+        // Marks player as invincible, so they can't take damage
+        playerInvincible = true;
+
+        yield return new WaitForSeconds(invinTimeLeft);
+
+        // Marks player as no longer invincible, so they can take damage again
+        playerInvincible = false;
+        powerupCoroutine = null;
+    }
+
+    public bool GetPlayerInvincible()
+    {
+        return playerInvincible;
     }
 
     // Level Transitions

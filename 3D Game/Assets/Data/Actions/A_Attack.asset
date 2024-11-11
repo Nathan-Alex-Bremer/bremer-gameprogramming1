@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b2033cc2256a39489dcf7c1c8300a84, type: 3}
+  m_Name: A_Attack
+  m_EditorClassIdentifier: 
+  attackSound: {fileID: 8300000, guid: 3e4aed1a8e4c1a3438d2d8ffc8d069ac, type: 3}

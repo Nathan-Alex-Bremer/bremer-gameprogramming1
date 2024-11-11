@@ -36,6 +36,13 @@ public class CharacterMovement : BaseMovement
     [Header("Camera")]
     [SerializeField] private Transform cameraTransform; // The transform component of our character's camera
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource singleAudioSource;
+    // [SerializeField] private AudioSource loopAudioSource;
+
+    // [SerializeField] private AudioClip runClip;
+    [SerializeField] private AudioClip landClip;
+
 
     #endregion
 
@@ -307,6 +314,11 @@ public class CharacterMovement : BaseMovement
         {
             // Reset our jump counter when we hit the ground
             currentJump = 0;
+
+            // Play landing sound
+            singleAudioSource.clip = landClip;
+            singleAudioSource.Play();
+
         }
         else if (wasGroundedLastFrame && !isGrounded)
         { // If we became airborne this frame

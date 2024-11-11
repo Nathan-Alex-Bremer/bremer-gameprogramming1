@@ -14,9 +14,10 @@ public class CheckpointManager : MonoBehaviour
         get { return _instance; }
     }
     #endregion
-    
+
     // To store current checkpoint
-    private Vector3 currentCheckpoint = new Vector3(0f, 0f, 0f);
+    private Vector3 currentCheckpoint;
+    [SerializeField] private Vector3 startingCheckpoint;
 
     private void Awake()
     {
@@ -33,11 +34,13 @@ public class CheckpointManager : MonoBehaviour
         }
 
         #endregion
+
+        currentCheckpoint = startingCheckpoint;
     }
 
     public Vector3 getCurrentCheckpoint() { return currentCheckpoint; }
 
-    public void UpdateCheckpoint(Vector2 newCheckpoint)
+    public void UpdateCheckpoint(Vector3 newCheckpoint)
     {
         currentCheckpoint = newCheckpoint;
     }

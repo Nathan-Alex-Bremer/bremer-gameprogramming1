@@ -1,12 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="heart-element" src="project://database/Assets/UI/heart-element.uxml?fileID=9197481963319205126&amp;guid=5ebd87180e87a4348a2fb937ccec67fd&amp;type=3#heart-element" />
-    <ui:Template name="collectible-element" src="project://database/Assets/UI/collectible-element.uxml?fileID=9197481963319205126&amp;guid=381d4924f8b107340abca8ae22ddd669&amp;type=3#collectible-element" />
     <ui:VisualElement style="height: 64px; flex-direction: row;">
-        <ui:VisualElement name="heart-container" style="flex-grow: 1; flex-direction: row;">
-            <ui:Instance template="heart-element" name="heart-element" />
-        </ui:VisualElement>
-        <ui:VisualElement name="collectible-container" style="flex-grow: 1; flex-direction: row-reverse;">
-            <ui:Instance template="collectible-element" name="collectible-element" />
-        </ui:VisualElement>
+        <ui:VisualElement name="heart-container" style="flex-grow: 1; flex-direction: row;" />
+        <ui:VisualElement name="collectible-container" style="flex-grow: 1; flex-direction: row-reverse;" />
     </ui:VisualElement>
 </ui:UXML>
