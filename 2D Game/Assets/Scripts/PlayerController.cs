@@ -8,12 +8,14 @@ public class PlayerController : MonoBehaviour
 {
 
     #region Variables
+
     // Storing movement input
     private PlayerInputActions playerInputActions;
 
     private Vector2 movementInput;
 
     [SerializeField] private CharacterMovement characterMovement;
+    [SerializeField] private CharacterInteractManager characterInteractManager;
 
     #endregion
 
@@ -66,6 +68,8 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
         playerInputActions.PauseMenu.TogglePause.performed += TogglePauseActionPerformed;
 
+        playerInputActions.Player.Interact.performed += InteractActionPerformed;
+
     }
 
     private void UnsubscribeInputActions()
@@ -79,6 +83,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
         playerInputActions.PauseMenu.TogglePause.performed -= TogglePauseActionPerformed;
+
+        playerInputActions.Player.Interact.performed -= InteractActionPerformed;
     }
 
     #endregion
@@ -132,6 +138,12 @@ public class PlayerController : MonoBehaviour
     private void TogglePauseActionPerformed(InputAction.CallbackContext context)
     {
         GameManager.Instance.TogglePause();
+    }
+
+    private void InteractActionPerformed(InputAction.CallbackContext context)
+    {
+        characterInteractManager.Interact();
+        Debug.Log("The player is trying to interact!");
     }
 
     private void OnGamePausedReceived()

@@ -1,0 +1,3 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="heart-element" style="width: 64px; height: 64px; background-image: url(&quot;project://database/Assets/Art/Sprites/heartsprite.png?fileID=2800000&amp;guid=e9dbc84cce1978540a2091028daf58e5&amp;type=3#heartsprite&quot;);" />
+</ui:UXML>

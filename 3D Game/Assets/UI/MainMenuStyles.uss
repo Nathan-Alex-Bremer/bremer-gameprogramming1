@@ -1,0 +1,30 @@
+.mainmenu-button {
+    width: 600px;
+    height: 120px;
+    background-color: rgb(76, 229, 202);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    font-size: 60px;
+    transition-property: all, scale, background-color;
+    transition-duration: 0s, 0.1s, 0.1s;
+    transition-timing-function: ease, ease, ease;
+    transition-delay: 0s, 0s, 0s;
+}
+
+.mainmenu-button:hover {
+    width: 600px;
+    height: 120px;
+    background-color: rgb(135, 242, 217);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    font-size: 60px;
+    scale: 1.1 1.1;
+    transition-property: all, background-color, scale;
+    transition-duration: 0s, 0.1s, 0.1s;
+    transition-timing-function: ease, ease, ease;
+    transition-delay: 0s, 0s, 0s;
+}
