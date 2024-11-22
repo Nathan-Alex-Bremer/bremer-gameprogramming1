@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Ground
+  - Wall
+  - Background
+  - Slippery
+  - HazardRigidbodies
+  - Interactable
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Background
+    uniqueID: 1326208591
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Liquid
+    uniqueID: 150573101
+    locked: 0
+  - name: Level Geometry
+    uniqueID: 1900653141
+    locked: 0
+  - name: Foreground
+    uniqueID: 1782149159
+    locked: 0
