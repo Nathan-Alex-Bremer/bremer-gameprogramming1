@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 767e84f8a2065c848b8c4e89a0fd9100
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 37
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 206
+        width: 39
+        height: 55
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff41e9b73e9104e4fabce2d280c74cc1
+      internalID: -1186679429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 206
+        width: 39
+        height: 55
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23cfa374ccbd834438091a4baa8c356f
+      internalID: 1530477187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_2
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 206
+        width: 39
+        height: 55
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6bc35b360a787640b56f4a6784f711c
+      internalID: -49585754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 207
+        width: 62
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05750956bcce36142b32f280d52125a1
+      internalID: -567246700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_4
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 206
+        width: 62
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be39f9d3dda5f95439fc2f1f57946329
+      internalID: -1082170832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_5
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 206
+        width: 62
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68bb1770bdb9d344adbc91ea3c74685
+      internalID: -1086297807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 127
+        width: 52
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84305708db1465748a0b04a2def3c9d2
+      internalID: 1396795528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_7
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 128
+        width: 52
+        height: 42
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c3bd5647d533643baf21f19c02cd2a
+      internalID: -937667240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_8
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 125
+        width: 52
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33dde9c1fa692c647bffbad18b25235e
+      internalID: -249377765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_9
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 126
+        width: 52
+        height: 47
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeea75dca4eeb5847ab745c449e07cd1
+      internalID: 1884096411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 77
+        width: 52
+        height: 44
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3269decfc9ed4a04a98478c55d126773
+      internalID: -1864916716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_11
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 78
+        width: 52
+        height: 41
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76f409d519b067e4a84903519b16caf4
+      internalID: 1879260977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_12
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 75
+        width: 52
+        height: 44
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16873e1386281464499dc73141cbe420
+      internalID: 1577707973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_13
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 72
+        width: 52
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30a60e0ace7c88046bd001bca6408a3e
+      internalID: 825997903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_14
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 77
+        width: 43
+        height: 43
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2f7793037aa1248b89c16f6291f0c5
+      internalID: -792547372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 36
+        height: 52
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa5b1cd86858a3d4c80702325ce8167d
+      internalID: -1114005876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_16
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 4
+        width: 36
+        height: 52
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9857285a000d26a4292016bcc99fd6da
+      internalID: -412308069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_17
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 4
+        width: 36
+        height: 52
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c44325c05f624584b81ac853ef33366f
+      internalID: -1848912264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_18
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 3
+        width: 42
+        height: 53
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b891563dc7a6bd49832d369fc01a681
+      internalID: -1690977708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_19
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 3
+        width: 42
+        height: 55
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec79fde0b05942d4ab7fffde0d621c5d
+      internalID: 991766103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_20
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 3
+        width: 40
+        height: 54
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dda5bdde020b2214b93ab96c1ea271cc
+      internalID: -1136505689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaraCroft_SpriteSheet_FixedAlpha_21
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 3
+        width: 40
+        height: 56
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7a0cfa0450113c4fb3b72b70f2b2c46
+      internalID: -1232268668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      LaraCroft_SpriteSheet_FixedAlpha_0: -1186679429
+      LaraCroft_SpriteSheet_FixedAlpha_1: 1530477187
+      LaraCroft_SpriteSheet_FixedAlpha_10: -1864916716
+      LaraCroft_SpriteSheet_FixedAlpha_11: 1879260977
+      LaraCroft_SpriteSheet_FixedAlpha_12: 1577707973
+      LaraCroft_SpriteSheet_FixedAlpha_13: 825997903
+      LaraCroft_SpriteSheet_FixedAlpha_14: -792547372
+      LaraCroft_SpriteSheet_FixedAlpha_15: -1114005876
+      LaraCroft_SpriteSheet_FixedAlpha_16: -412308069
+      LaraCroft_SpriteSheet_FixedAlpha_17: -1848912264
+      LaraCroft_SpriteSheet_FixedAlpha_18: -1690977708
+      LaraCroft_SpriteSheet_FixedAlpha_19: 991766103
+      LaraCroft_SpriteSheet_FixedAlpha_2: -49585754
+      LaraCroft_SpriteSheet_FixedAlpha_20: -1136505689
+      LaraCroft_SpriteSheet_FixedAlpha_21: -1232268668
+      LaraCroft_SpriteSheet_FixedAlpha_3: -567246700
+      LaraCroft_SpriteSheet_FixedAlpha_4: -1082170832
+      LaraCroft_SpriteSheet_FixedAlpha_5: -1086297807
+      LaraCroft_SpriteSheet_FixedAlpha_6: 1396795528
+      LaraCroft_SpriteSheet_FixedAlpha_7: -937667240
+      LaraCroft_SpriteSheet_FixedAlpha_8: -249377765
+      LaraCroft_SpriteSheet_FixedAlpha_9: 1884096411
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
