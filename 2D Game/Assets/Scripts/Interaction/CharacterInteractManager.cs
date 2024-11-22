@@ -13,22 +13,24 @@ public class CharacterInteractManager : MonoBehaviour
     // Keep a reference to our character that we can pass into the Interact() function (IInteractable)
     [SerializeField] private CharacterMovement owningCharacter;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         // Get any component on the other object that has the IInteractable interface
         // IInteractable interactable = other.GetComponent<IInteractable>();
 
         // if (interactable != null)
+        Debug.Log("Something entered trigger");
 
         // Does the same as above, just in a single line
         // "out" declares the variable interactable and puts whatever was found into that variable
         if (other.TryGetComponent<IInteractable>(out IInteractable interactable))
         {
+            Debug.Log("Found interactable!");
             TrackInteractable(interactable);
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if (other.TryGetComponent<IInteractable>(out IInteractable interactable))
         {
@@ -39,6 +41,7 @@ public class CharacterInteractManager : MonoBehaviour
     // Called by PlayerController when the Interact input occurs
     public void Interact()
     {
+        Debug.Log("Interact called!");
         // Do nothing if there's nothing to interact with
         if (interactableObjects.Count == 0) { return; }
 

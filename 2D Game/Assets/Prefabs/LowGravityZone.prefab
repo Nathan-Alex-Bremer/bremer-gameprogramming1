@@ -72,8 +72,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 150573101
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0, g: 1, b: 0.8923037, a: 0.34509805}
@@ -143,3 +143,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf27929531d7dac4599a8b60aa397347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  masterMixer: {fileID: 24100000, guid: fadca2882977bb341910cdec6762ee36, type: 2}
+  normalSnapshot: {fileID: 24500006, guid: fadca2882977bb341910cdec6762ee36, type: 2}
+  underwaterSnapshot: {fileID: -8925367059964106046, guid: fadca2882977bb341910cdec6762ee36, type: 2}

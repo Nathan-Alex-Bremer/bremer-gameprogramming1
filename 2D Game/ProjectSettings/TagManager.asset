@@ -15,8 +15,8 @@ TagManager:
   - Wall
   - Background
   - Slippery
-  - 
-  - 
+  - HazardRigidbodies
+  - Interactable
   - 
   - 
   - 
@@ -44,7 +44,10 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Standard
+  - name: Liquid
+    uniqueID: 150573101
+    locked: 0
+  - name: Level Geometry
     uniqueID: 1900653141
     locked: 0
   - name: Foreground

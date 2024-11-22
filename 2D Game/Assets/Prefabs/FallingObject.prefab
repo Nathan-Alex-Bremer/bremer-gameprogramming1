@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2886832441550122535}
@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 1228270382139909183}
   - component: {fileID: 1124765675410437550}
   - component: {fileID: 7361196318541368618}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FallingObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -787340150, guid: b8899bbef3c55124382361da7c1dc6d5, type: 3}
   m_Color: {r: 0.5849056, g: 0.4388719, b: 0.3292393, a: 1}
   m_FlipX: 0
   m_FlipY: 0

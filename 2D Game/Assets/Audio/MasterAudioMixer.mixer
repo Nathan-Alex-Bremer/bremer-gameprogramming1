@@ -1,5 +1,17 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!245 &-8925367059964106046
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Underwater
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 92eb75311b7f91f40aa73e586a748d76
+  m_FloatValues:
+    9aa859dd58ce0114d9053d4f9e9700fe: 500
+  m_TransitionOverrides: {}
 --- !u!244 &-5303130684235768538
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -25,6 +37,7 @@ AudioMixerController:
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
   - {fileID: 24500006}
+  - {fileID: -8925367059964106046}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
@@ -55,6 +68,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 24400004}
+  - {fileID: 418225354148383470}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -84,6 +98,24 @@ AudioMixerSnapshotController:
   m_SnapshotID: 4b10b04a1489a5847822cd1a48d2f009
   m_FloatValues: {}
   m_TransitionOverrides: {}
+--- !u!244 &418225354148383470
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: feffb42d7ca05044ba28bf5117aca655
+  m_EffectName: Lowpass
+  m_MixLevel: 241570f3e2ed67f46afff88678e32582
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: 9aa859dd58ce0114d9053d4f9e9700fe
+  - m_ParameterName: Resonance
+    m_GUID: f024bc56b08b69c429cf9ef1342bd7c7
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &1316709430782328240
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
