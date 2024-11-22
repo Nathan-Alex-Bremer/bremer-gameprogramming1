@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
     private GameState gameState;
     [SerializeField] private GameObject player;
     private Rigidbody2D playerRigidbody;
+    private CharacterMovement characterMovement; // I don't like that I need to have this reference but I think I need it for powerup code
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     #endregion
 
@@ -48,6 +50,8 @@ public class GameManager : MonoBehaviour
     {
         gameState = GameState.Instance;
         playerRigidbody = player.GetComponent<Rigidbody2D>();
+        characterMovement = player.GetComponent<CharacterMovement>();
+        spriteRenderer = player.GetComponent<SpriteRenderer>();
 
         Debug.Log("Starting game - game resumed!");
         ResumeGame();
@@ -160,6 +164,27 @@ public class GameManager : MonoBehaviour
         playerRigidbody.AddForce(direction * force, ForceMode2D.Impulse);
     }
 
+
+    // Powerups
+
+    public void PlayerGetDashPowerup()
+    {
+        gameState.PlayerGetDashPowerup();
+    }
+
+    public void SetPlayerHasDashPowerup(bool hasDashPowerup)
+    {
+        characterMovement.SetHasDashPowerup(hasDashPowerup);
+
+        if (hasDashPowerup)
+        {
+            spriteRenderer.color = Color.cyan;
+        }
+        else
+        {
+            spriteRenderer.color = Color.white;
+        }
+    }
     #endregion
 
 }

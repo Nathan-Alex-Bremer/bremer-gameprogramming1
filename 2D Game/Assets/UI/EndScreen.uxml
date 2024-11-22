@@ -3,13 +3,12 @@
     <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprites/UI/MMBackground.png?fileID=2800000&amp;guid=f4aaf9a19df9c2540a361863de75b559&amp;type=3#MMBackground&quot;);">
         <ui:VisualElement name="background" style="flex-grow: 1; justify-content: center; align-items: center;">
             <ui:Label tabindex="-1" text="You Win!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="win-text" style="font-size: 144px; -unity-font-style: bold;" />
-            <ui:VisualElement style="width: auto; height: 100px;" />
+            <ui:VisualElement name="credits-container" style="width: auto; height: 200px; visibility: hidden;">
+                <ui:Label tabindex="-1" text="Game by Nathan Bremer. &#10;Main Character sprite and tilemap provided by class.&#10;Island Beat by Arulo via Mixkit.co&#10;Valley Sunset by Alejandro Magana via Mixkit.co&#10;Fright Night by Michael Ramir C. via Mixkit.co&#10;Spirit in the Woods by Alejandro Magana via Mixkit.co&#10;Games Worldbeat by Bernardo R. via Mixkit.co&#10;Punch Smack Crunch, Impacts Body Hit Stab Squelch of Blood, Cartoon Hit Thud Thump via ZapSplat.com&#10;Running_wood by taure via freesound.org&#10;Enemy and hazard sprites by Nintendo (ripped by Barack Obama) via spriters-resource.com" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-text" style="font-size: 14px; align-self: flex-start; -unity-text-align: upper-center;" />
+            </ui:VisualElement>
             <ui:Button text="Main Menu" parse-escape-sequences="true" display-tooltip-when-elided="true" name="main-menu-button" class="main-menu-button" />
             <ui:Button text="Credits" parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-button" class="main-menu-button" />
             <ui:Button text="Quit Game" parse-escape-sequences="true" display-tooltip-when-elided="true" name="quit-button" class="main-menu-button" />
-            <ui:VisualElement name="credits-container" style="align-self: center; width: 800px; height: 100px; align-items: center; justify-content: center; visibility: hidden; position: absolute; left: 640px; top: 300px; font-size: 12px;">
-                <ui:Label tabindex="-1" text="Game by Nathan Bremer. &#10;Main Character sprite and tilemap provided by class.&#10;Enemy sprites via Spriter&apos;s Resouce (Super Mario World).&#10;Run sound effect via freesound.org.&#10;All other sound effects via ZapSplat.&#10;BGM via MixKit." parse-escape-sequences="true" display-tooltip-when-elided="true" name="credits-text" style="font-size: 14px; align-self: flex-start; -unity-text-align: upper-center;" />
-            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

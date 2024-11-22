@@ -42,6 +42,8 @@ public class GameState : MonoBehaviour
     private float invincibilityTime = 1f;
     private IEnumerator invincibilityCoroutine;
 
+    [SerializeField] private float powerupTime = 20f;
+
     #endregion
 
     #endregion
@@ -220,6 +222,20 @@ public class GameState : MonoBehaviour
     public int GetPlayerLives()
     {
         return playerLives;
+    }
+
+    // Powerups
+
+    public void PlayerGetDashPowerup()
+    {
+        StartCoroutine(PlayerDashPowerupCoroutine());
+    }
+
+    public IEnumerator PlayerDashPowerupCoroutine()
+    {
+        GameManager.Instance.SetPlayerHasDashPowerup(true);
+        yield return new WaitForSeconds(powerupTime);
+        GameManager.Instance.SetPlayerHasDashPowerup(false);
     }
 
     // Level Transitions

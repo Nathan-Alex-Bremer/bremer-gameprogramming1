@@ -65,6 +65,8 @@ public class PlayerController : MonoBehaviour
         playerInputActions.Player.Jump.performed += JumpActionPerformed;
         playerInputActions.Player.Jump.canceled += JumpActionCanceled;
 
+        playerInputActions.Player.Dash.performed += DashActionPerformed;
+
         playerInputActions.Player.TogglePause.performed += TogglePauseActionPerformed;
         playerInputActions.PauseMenu.TogglePause.performed += TogglePauseActionPerformed;
 
@@ -80,6 +82,8 @@ public class PlayerController : MonoBehaviour
 
         playerInputActions.Player.Jump.performed -= JumpActionPerformed;
         playerInputActions.Player.Jump.canceled -= JumpActionCanceled;
+
+        playerInputActions.Player.Dash.performed -= DashActionPerformed;
 
         playerInputActions.Player.TogglePause.performed -= TogglePauseActionPerformed;
         playerInputActions.PauseMenu.TogglePause.performed -= TogglePauseActionPerformed;
@@ -144,6 +148,12 @@ public class PlayerController : MonoBehaviour
     {
         characterInteractManager.Interact();
         Debug.Log("The player is trying to interact!");
+    }
+
+    private void DashActionPerformed(InputAction.CallbackContext context)
+    {
+        characterMovement.DashAction();
+        Debug.Log("The player is trying to dash!");
     }
 
     private void OnGamePausedReceived()

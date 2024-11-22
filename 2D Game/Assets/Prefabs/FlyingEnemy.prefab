@@ -357,7 +357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   accelSpeed: 1.5
   walkDuration: 4
-  waitTime: 0
+  waitTime: 0.5
   wallLayerMask:
     serializedVersion: 2
     m_Bits: 0
