@@ -51,7 +51,6 @@ public class GameManager : MonoBehaviour
         gameState = GameState.Instance;
         playerRigidbody = player.GetComponent<Rigidbody2D>();
         characterMovement = player.GetComponent<CharacterMovement>();
-        spriteRenderer = player.GetComponent<SpriteRenderer>();
 
         Debug.Log("Starting game - game resumed!");
         ResumeGame();
@@ -178,11 +177,11 @@ public class GameManager : MonoBehaviour
 
         if (hasDashPowerup)
         {
-            spriteRenderer.color = Color.cyan;
+            spriteRenderer.color = new Color(0f, 1f, 1f);
         }
         else
         {
-            spriteRenderer.color = Color.white;
+            spriteRenderer.color = new Color(1f, 1f, 1f);
         }
     }
     #endregion
