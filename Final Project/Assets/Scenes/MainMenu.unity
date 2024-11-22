@@ -432,6 +432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1594944124}
+  spriteRenderer: {fileID: 0}
 --- !u!4 &1258420649
 Transform:
   m_ObjectHideFlags: 0
@@ -497,6 +498,7 @@ MonoBehaviour:
   onPlayerRestoreLives:
     m_PersistentCalls:
       m_Calls: []
+  powerupTime: 20
 --- !u!4 &1330364783
 Transform:
   m_ObjectHideFlags: 0
